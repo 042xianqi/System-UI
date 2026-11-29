@@ -15,9 +15,9 @@ import urllib.request
 
 TOKEN = os.environ.get('GH_TOKEN') or sys.argv[1]
 OWNER = '042xianqi'
-REPO = 'statusbar-feature'
+REPO = 'System-UI'
 BRANCH = 'main'
-API = f'https://api.github.com/repos/{OWNER}/{REPO}/contents'
+API = 'https://api.github.com/repositories/1476166216/contents'
 
 ctx = ssl.create_default_context()
 ctx.check_hostname = False
