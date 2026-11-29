@@ -1,0 +1,409 @@
+=== com.battstat.ClockFormat (9 methods)
+    <init>()V
+    applyLineBreaks(Ljava/lang/String;)Ljava/lang/String;
+    decorate(Ljava/lang/String;Ljava/lang/String;I)Ljava/lang/String;
+    findFirstHourField(Ljava/lang/String;)I
+    findTimeFieldEnd(Ljava/lang/String;I)I
+    isTimeField(C)Z
+    needsSecondTicks(Ljava/lang/String;)Z
+    periodLabel(II)Ljava/lang/String;
+    refreshDelayMillis(Ljava/lang/String;J)J
+=== com.battstat.ClockLocation (3 methods)
+    <clinit>()V
+    <init>(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;I)V
+    toString()Ljava/lang/String;
+=== com.battstat.ClockView (9 methods)
+    <init>()V
+    buildClockText(Landroid/widget/TextView;Landroid/content/Context;Ljava/lang/String;II)Ljava/lang/String;
+    capture(Lcom/battstat/ClockView$State;Landroid/widget/TextView;)V
+    currentHour(Landroid/widget/TextView;)I
+    fallback(Ljava/lang/String;Ljava/lang/String;II)Ljava/lang/String;
+    locate(Landroid/widget/TextView;)Lcom/battstat/ClockLocation;
+    render(Lcom/battstat/ClockView$State;Landroid/widget/TextView;)Z
+    renderInner(Lcom/battstat/ClockView$State;Landroid/widget/TextView;Landroid/content/Context;Landroid/content/ContentResolver;Lcom/battstat/ClockLocation;)Z
+    restore(Lcom/battstat/ClockView$State;Landroid/widget/TextView;)V
+=== com.battstat.ClockView$State (1 methods)
+    <init>(Landroid/widget/TextView;Lcom/battstat/ClockLocation;)V
+=== com.battstat.ClockView$State$1 (2 methods)
+    <init>(Lcom/battstat/ClockView$State;Landroid/widget/TextView;)V
+    run()V
+=== com.battstat.FontWeight (6 methods)
+    <init>()V
+    apply(Landroid/widget/TextView;Ljava/lang/String;II)V
+    applyStroke(Landroid/widget/TextView;I)V
+    build(Ljava/lang/String;II)Landroid/graphics/Typeface;
+    get(Landroid/content/ContentResolver;)I
+    isItalic(I)Z
+=== com.battstat.Hook (23 methods)
+    <clinit>()V
+    <init>()V
+    a()Ljava/util/Map;
+    b()Landroid/content/Context;
+    c(Landroid/content/Context;)V
+    canSeeSystemUi(Ljava/lang/ClassLoader;)Z
+    currentContext()Landroid/content/Context;
+    d(Ljava/lang/ClassLoader;Landroid/content/Context;Ljava/lang/String;)V
+    extractSo(Landroid/content/Context;)Ljava/io/File;
+    hookClock(Ljava/lang/ClassLoader;)V
+    hookContext(Ljava/lang/ClassLoader;)V
+    hookInflate()V
+    hookSettingsHeader(Ljava/lang/ClassLoader;)V
+    hookSettingsPage(Ljava/lang/ClassLoader;)V
+    initRust(Ljava/lang/ClassLoader;Landroid/content/Context;Ljava/lang/String;)V
+    isSystemUiProcess(Lde/robv/android/xposed/callbacks/XC_LoadPackage$LoadPackageParam;)Z
+    moduleApkPath()Ljava/lang/String;
+    probeLoader(I)Ljava/lang/ClassLoader;
+    refreshClocks()V
+    resolveLoader(Ljava/lang/ClassLoader;)Ljava/lang/ClassLoader;
+    rustReady()Z
+    tryFind(Ljava/lang/ClassLoader;Ljava/lang/String;)Ljava/lang/Class;
+    handleLoadPackage(Lde/robv/android/xposed/callbacks/XC_LoadPackage$LoadPackageParam;)V
+=== com.battstat.Hook$1 (2 methods)
+    <init>(Ljava/lang/ClassLoader;)V
+    afterHookedMethod(Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)V
+=== com.battstat.Hook$2 (2 methods)
+    <init>(Lcom/battstat/Hook;)V
+    afterHookedMethod(Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)V
+=== com.battstat.Hook$3 (2 methods)
+    <init>(Lcom/battstat/Hook;)V
+    afterHookedMethod(Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)V
+=== com.battstat.Hook$4 (2 methods)
+    <init>(Lcom/battstat/Hook;)V
+    afterHookedMethod(Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)V
+=== com.battstat.Hook$5 (2 methods)
+    <init>(Lcom/battstat/Hook;)V
+    afterHookedMethod(Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)V
+=== com.battstat.LiveRefresh (4 methods)
+    <init>()V
+    nudge()V
+    rememberRoot(Landroid/view/View;)V
+    root()Landroid/view/View;
+=== com.battstat.PowerView (18 methods)
+    <init>()V
+    a()Landroid/widget/TextView;
+    b()Landroid/widget/TextView;
+    bindClock(Landroid/view/View;)V
+    buildTextView(Landroid/content/Context;)Landroid/widget/TextView;
+    c(Landroid/widget/TextView;)V
+    clockTint()I
+    countClocks(Landroid/view/View;Ljava/lang/Class;ILjava/lang/StringBuilder;)I
+    dp(Landroid/content/Context;F)I
+    findClock(Landroid/view/View;Ljava/lang/Class;I)Landroid/widget/TextView;
+    formatPowerText(III)Ljava/lang/String;
+    hookClockTint(Ljava/lang/Class;)V
+    oneLine(III)Ljava/lang/String;
+    refreshNow()V
+    startRefresh(Landroid/widget/TextView;)V
+    syncTint(I)V
+    tryAttach(Landroid/view/View;)V
+    update(Landroid/widget/TextView;)V
+=== com.battstat.PowerView$1 (2 methods)
+    <init>(Z)V
+    afterHookedMethod(Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)V
+=== com.battstat.PowerView$2 (2 methods)
+    <init>(Landroid/widget/TextView;)V
+    run()V
+=== com.battstat.Prefs (40 methods)
+    <init>()V
+    adoptSharedPath(Landroid/content/Context;)V
+    canWrite(Landroid/content/Context;)Z
+    clockCustomColor(Landroid/content/ContentResolver;Lcom/battstat/ClockLocation;)I
+    clockEnabled(Landroid/content/ContentResolver;Lcom/battstat/ClockLocation;)Z
+    clockFontStyle(Landroid/content/ContentResolver;Lcom/battstat/ClockLocation;)Ljava/lang/String;
+    clockFormat(Landroid/content/ContentResolver;Lcom/battstat/ClockLocation;)Ljava/lang/String;
+    clockGravity(Landroid/content/ContentResolver;Lcom/battstat/ClockLocation;)I
+    clockPeriodPosition(Landroid/content/ContentResolver;Lcom/battstat/ClockLocation;)I
+    clockPeriodStyle(Landroid/content/ContentResolver;Lcom/battstat/ClockLocation;)I
+    clockTextSize(Landroid/content/ContentResolver;Lcom/battstat/ClockLocation;)I
+    clockTextStyle(Landroid/content/ContentResolver;Lcom/battstat/ClockLocation;)I
+    copyInto(Ljava/io/File;Ljava/io/File;)Z
+    diagnose(Landroid/content/ContentResolver;)Ljava/lang/String;
+    fileStamp()J
+    getBool(Landroid/content/ContentResolver;Ljava/lang/String;Z)Z
+    getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
+    getString(Landroid/content/ContentResolver;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    hasAllFilesAccess(Landroid/content/Context;)Z
+    invalidate()V
+    lineSpacing(Landroid/content/ContentResolver;)F
+    load()Ljava/util/Properties;
+    migrateIfNeeded(Landroid/content/ContentResolver;)V
+    onlyChargeShow(Landroid/content/ContentResolver;)Z
+    pkgOf(Landroid/content/Context;)Ljava/lang/String;
+    powerEnabled(Landroid/content/ContentResolver;)Z
+    putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+    putString(Landroid/content/ContentResolver;Ljava/lang/String;Ljava/lang/String;)Z
+    readFromFile(Ljava/lang/String;)Ljava/lang/String;
+    readFromGlobal(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;
+    remove(Landroid/content/ContentResolver;Ljava/lang/String;)V
+    removeFromFile(Ljava/lang/String;)V
+    removeFromGlobal(Landroid/content/ContentResolver;Ljava/lang/String;)V
+    setStorePath(Ljava/lang/String;)V
+    sharedStorePath(Landroid/content/Context;)Ljava/lang/String;
+    stackedSignal(Landroid/content/ContentResolver;)Z
+    stackedSignalScale(Landroid/content/ContentResolver;)F
+    storePath()Ljava/lang/String;
+    writeToFile(Ljava/lang/String;Ljava/lang/String;)V
+    writeToGlobal(Landroid/content/ContentResolver;Ljava/lang/String;Ljava/lang/String;)Z
+=== com.battstat.RustBridge (28 methods)
+    <init>()V
+    context()Landroid/content/Context;
+    dpToPx(F)F
+    engineInfo()Ljava/lang/String;
+    getSettingBool(Ljava/lang/String;Z)Z
+    getSettingInt(Ljava/lang/String;I)I
+    getSettingString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    init(Ljava/lang/String;)Z
+    initForUi(Landroid/content/Context;)Z
+    log(Ljava/lang/String;)V
+    logFilePath()Ljava/lang/String;
+    menuJson()Ljava/lang/String;
+    onBatteryChanged(IIIIZ)V
+    onClockRender(Landroid/widget/TextView;IIII)Z
+    onClockTintChanged(I)V
+    onPowerAttach(Landroid/widget/TextView;Z)V
+    onSettingsChanged(Ljava/lang/String;)V
+    onSignalResId(II)I
+    postToMain(Ljava/lang/Runnable;)V
+    putSettingInt(Ljava/lang/String;I)Z
+    putSettingString(Ljava/lang/String;Ljava/lang/String;)Z
+    readPrefInt(Ljava/lang/String;I)I
+    requestStatusBarRelayout()V
+    setConfig(Ljava/lang/String;Ljava/lang/String;)Z
+    setContext(Landroid/content/Context;)V
+    setLogFile(Ljava/lang/String;)V
+    typeface(Ljava/lang/String;I)Landroid/graphics/Typeface;
+    version()Ljava/lang/String;
+=== com.battstat.SelfCheck (14 methods)
+    <clinit>()V
+    <init>()V
+    findLastBootBlock(Ljava/io/File;JI)[B
+    init(Landroid/content/Context;)V
+    lastIndexOf([B[B)I
+    log(Ljava/lang/String;)V
+    logContains(Ljava/lang/String;)Z
+    logFile()Ljava/io/File;
+    logThrottled(Ljava/lang/String;Ljava/lang/String;)V
+    probe(Ljava/io/File;)Z
+    resolve(Landroid/content/Context;)Ljava/io/File;
+    section(Ljava/lang/String;)V
+    truncateKeepTail(Ljava/io/File;J)V
+    xposedLog(Ljava/lang/String;)V
+=== com.battstat.SettingsActivity (6 methods)
+    <init>()V
+    hasFlutterUi()Z
+    moduleVersion()Ljava/lang/String;
+    openFlutter()Z
+    openSystemSettingsPage()Z
+    onCreate(Landroid/os/Bundle;)V
+=== com.battstat.SettingsEntry (16 methods)
+    <clinit>()V
+    <init>()V
+    alreadyInstalled(Ljava/util/List;)Z
+    applyIcon(Landroid/content/Context;Ljava/lang/Object;)Z
+    buildHeader(Landroid/content/Context;)Ljava/lang/Object;
+    coerce(Ljava/lang/Class;Ljava/lang/Object;)Ljava/lang/Object;
+    entryEnabled(Landroid/content/Context;)Z
+    findAnchorIndex(Landroid/content/Context;Ljava/util/List;)I
+    findField(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;
+    iconResourceId(Landroid/content/Context;)I
+    idResourceName(Landroid/content/Context;Ljava/lang/Object;)Ljava/lang/String;
+    install(Landroid/content/Context;Ljava/util/List;)V
+    isMutable(Ljava/util/List;)Z
+    modulePackage(Landroid/content/Context;)Ljava/lang/String;
+    readField(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+    setFieldSmart(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)Z
+=== com.battstat.SettingsObserver (8 methods)
+    <init>()V
+    a()J
+    applyAll()V
+    b()J
+    c(J)V
+    d(J)V
+    e()V
+    install(Landroid/content/Context;)V
+=== com.battstat.SettingsObserver$1 (3 methods)
+    <init>(Landroid/os/Handler;)V
+    onChange(Z)V
+    onChange(ZLandroid/net/Uri;)V
+=== com.battstat.SettingsObserver$2 (3 methods)
+    <init>(Landroid/os/Handler;)V
+    onChange(Z)V
+    onChange(ZLandroid/net/Uri;)V
+=== com.battstat.SettingsObserver$3 (2 methods)
+    <init>(Landroid/os/Handler;)V
+    run()V
+=== com.battstat.SettingsPage (11 methods)
+    <clinit>()V
+    <init>()V
+    addClockStyle(Landroid/content/Context;Landroid/content/ContentResolver;Ljava/lang/Object;Lcom/battstat/ClockLocation;Z)V
+    addFontList(Landroid/content/Context;Landroid/content/ContentResolver;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;)V
+    addSwitch(Landroid/content/Context;Landroid/content/ContentResolver;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;Z)V
+    callNoArg(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+    clearScreen(Ljava/lang/Object;)V
+    contextOf(Ljava/lang/Object;)Landroid/content/Context;
+    install(Ljava/lang/Object;)V
+    requestedPage(Ljava/lang/Object;)Ljava/lang/String;
+    screenOf(Ljava/lang/Object;)Ljava/lang/Object;
+=== com.battstat.SettingsUi (32 methods)
+    <clinit>()V
+    <init>()V
+    a(Landroid/content/Context;Ljava/lang/String;)V
+    add(Landroid/content/Context;Ljava/lang/Object;Ljava/lang/Object;)Z
+    b(Landroid/content/Context;Ljava/lang/Object;Ljava/lang/String;)V
+    bcall(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;
+    bindCheckBox(Landroid/content/Context;Ljava/lang/Object;Ljava/lang/String;)V
+    bindWriteBack(Landroid/content/Context;Ljava/lang/Object;Ljava/lang/String;)V
+    bindWriteBack(Landroid/content/Context;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;)V
+    bindWriteBack(Landroid/content/Context;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;I)V
+    build(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;
+    load(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/Class;
+    newCategory(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/Object;
+    newCheckBox(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/Object;
+    newColorPicker(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;I)Ljava/lang/Object;
+    newDialogLink(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;
+    newEdit(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;
+    newList(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;
+    newMiuixBuilder(Landroid/content/Context;)Ljava/lang/Object;
+    newNavLink(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;
+    newPreference(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;
+    newSeek(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;II)Ljava/lang/Object;
+    newSeek(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;IIIILjava/lang/String;)Ljava/lang/Object;
+    newSeekRange(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;IIIILjava/lang/String;)Ljava/lang/Object;
+    newSeekUnit(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;IILjava/lang/String;)Ljava/lang/Object;
+    openAppPage(Landroid/content/Context;Ljava/lang/String;)V
+    pkg(Landroid/content/Context;)Ljava/lang/String;
+    set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)Z
+    showColorDialog(Landroid/content/Context;Ljava/lang/Object;Ljava/lang/String;)V
+    showMessageDialog(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+    updateColorSummary(Ljava/lang/Object;I)V
+    updateSeekTitle(Ljava/lang/Object;Ljava/lang/String;I)V
+=== com.battstat.StackedMobileDrawable (9 methods)
+    <clinit>()V
+    <init>(IILyh;)V
+    drawSignalRow(Landroid/graphics/Canvas;I[FFFI)V
+    draw(Landroid/graphics/Canvas;)V
+    getAlpha()I
+    getOpacity()I
+    isStateful()Z
+    setAlpha(I)V
+    setColorFilter(Landroid/graphics/ColorFilter;)V
+=== com.battstat.StackedSignal (58 methods)
+    <clinit>()V
+    <init>()V
+    a()Ljava/util/Map;
+    activeCount()I
+    applyStacked(Landroid/view/View;IF)V
+    b()Ljava/util/Set;
+    c()Ljava/util/concurrent/atomic/AtomicBoolean;
+    d(Landroid/widget/ImageView;)Landroid/view/View;
+    e(Ljava/lang/String;)V
+    effectiveSlots()Ljava/util/Map;
+    ensureStackedView(Landroid/view/View;Landroid/widget/ImageView;Landroid/view/ViewGroup;)Lcom/battstat/StackedSignal$StackedView;
+    f(Landroid/view/View;)V
+    findClass(Ljava/lang/String;Ljava/lang/ClassLoader;)Ljava/lang/Class;
+    findFirstImage(Landroid/view/View;I)Landroid/widget/ImageView;
+    findRootOf(Landroid/widget/ImageView;)Landroid/view/View;
+    findViewByIdByName(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
+    g(Ljava/lang/Object;)V
+    getField(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+    h(Ljava/util/List;)V
+    hideOne(Landroid/view/View;)V
+    i()V
+    install(Ljava/lang/ClassLoader;)V
+    installBinderHooks(Ljava/lang/ClassLoader;)I
+    installControllerHooks(Ljava/lang/ClassLoader;)I
+    installFollowHooks()I
+    installModernViewHooks(Ljava/lang/ClassLoader;)I
+    invokeInt(Ljava/lang/Object;Ljava/lang/String;)I
+    j()V
+    k(Landroid/view/View;)V
+    l(Landroid/view/View;)V
+    logOnce(Ljava/lang/String;)V
+    logSlotsOnce(Ljava/util/Map;)V
+    lowerLevel(Landroid/view/View;)I
+    m(Landroid/widget/ImageView;)I
+    n(Landroid/view/View;)Z
+    nearestFrameLayout(Landroid/view/View;)Landroid/view/ViewGroup;
+    postRender(Landroid/view/View;)V
+    readControllerState(Ljava/lang/Object;)V
+    readSubId(Landroid/view/View;)I
+    readSubscriptionList(Ljava/util/List;)V
+    refresh()V
+    refreshInternal()V
+    refreshNow()V
+    rememberRoot(Landroid/view/View;)V
+    removeContainerQuietly(Lcom/battstat/StackedSignal$StackedView;)V
+    renderInPlace(Landroid/view/View;)V
+    requestParentLayout(Landroid/view/View;)V
+    resolveColorFilterColor(Landroid/graphics/ColorFilter;)Ljava/lang/Integer;
+    resolveDrawableTintColor(Landroid/graphics/drawable/Drawable;)Ljava/lang/Integer;
+    resolveSignalColor(Landroid/widget/ImageView;)I
+    restoreAll()V
+    restoreOne(Landroid/view/View;)V
+    shouldSuppress(Landroid/view/View;)Z
+    step(Ljava/lang/String;I)I
+    sweepOrphanContainers()V
+    updateSubscription(IIIZ)V
+    upperLevel(Landroid/view/View;)I
+    windowKeyOf(Landroid/view/View;I)Ljava/lang/String;
+=== com.battstat.StackedSignal$1 (2 methods)
+    <init>()V
+    afterHookedMethod(Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)V
+=== com.battstat.StackedSignal$10 (2 methods)
+    <init>(Landroid/widget/ImageView;)V
+    getColor()I
+=== com.battstat.StackedSignal$11 (2 methods)
+    <init>(Landroid/view/View;Landroid/widget/ImageView;)V
+    run()V
+=== com.battstat.StackedSignal$12 (2 methods)
+    <init>(Landroid/view/View;)V
+    run()V
+=== com.battstat.StackedSignal$2 (2 methods)
+    <init>()V
+    afterHookedMethod(Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)V
+=== com.battstat.StackedSignal$3 (2 methods)
+    <init>()V
+    beforeHookedMethod(Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)V
+=== com.battstat.StackedSignal$4 (2 methods)
+    <init>()V
+    afterHookedMethod(Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)V
+=== com.battstat.StackedSignal$5 (2 methods)
+    <init>()V
+    afterHookedMethod(Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)V
+=== com.battstat.StackedSignal$6 (2 methods)
+    <init>()V
+    afterHookedMethod(Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)V
+=== com.battstat.StackedSignal$7 (2 methods)
+    <init>()V
+    afterHookedMethod(Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)V
+=== com.battstat.StackedSignal$8 (2 methods)
+    <init>()V
+    run()V
+=== com.battstat.StackedSignal$9 (2 methods)
+    <init>(Landroid/view/View;)V
+    run()V
+=== com.battstat.StackedSignal$StackedView (1 methods)
+    <init>(Landroid/widget/ImageView;Landroid/widget/FrameLayout;Landroid/widget/ImageView;)V
+=== com.battstat.StackedSignal$SubState (2 methods)
+    <init>()V
+    <init>(I)V
+=== com.battstat.UiLog (11 methods)
+    <clinit>()V
+    <init>()V
+    d(Ljava/lang/String;Ljava/lang/String;)V
+    e(Ljava/lang/String;Ljava/lang/String;)V
+    e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+    i(Ljava/lang/String;Ljava/lang/String;)V
+    init(Landroid/content/Context;)V
+    logFile()Ljava/io/File;
+    logPath()Ljava/lang/String;
+    w(Ljava/lang/String;Ljava/lang/String;)V
+    write(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+=== com.battstat.battstat.MainActivity (6 methods)
+    <clinit>()V
+    <init>()V
+    a(Lh9;)V
+    configureFlutterEngine(Lio/flutter/embedding/engine/FlutterEngine;)V
+    onCreate(Landroid/os/Bundle;)V
+    onDestroy()V
+--- classes=45 methods=363
