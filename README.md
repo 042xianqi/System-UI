@@ -194,6 +194,113 @@ for group in (direct_methods_size, virtual_methods_size):
 5. **`MainActivity`（Flutter 宿主）没有源码**，若需重建设置界面，这部分要从
    `状态栏功能源码.zip` 或 Flutter 侧另找。
 
+## 装机版本 vs 源码版本
+
+### 手机上的实际安装
+
+```
+$ dumpsys package com.battstat.battstat
+versionCode=100  minSdk=24  targetSdk=34
+versionName=1.6.0
+firstInstallTime=2026-11-26 22:26:20
+lastUpdateTime =2026-11-26 22:26:20
+codePath=/data/app/~~tPsFYgum3PnmMvec2LLiNQ==/com.battstat.battstat-2C51U9jH2_GDUU241a2B2w==
+base.apk md5 = f383e8c34f7a7aa346c61a48da8e5e5e
+base.apk 大小 = 17 959 124 字节
+```
+
+`firstInstallTime == lastUpdateTime`，说明是**一次装上的，从未升级过**。
+
+### 源码对应的版本
+
+从对话记录里查到版本演进：
+
+```
+$ grep -oE 'version: 1\.[0-9]+\.[0-9]+\+[0-9]+' 原始数据/messages.jsonl
+...
+version: 1.5.9+99
+version: 1.6.0+100      ← 最后一次改动
+version: 1.5.9+99
+```
+
+对应的构建命令：
+
+```
+sed -i 's/^version: 1.5.9+99/version: 1.6.0+100/' ui/pubspec.yaml
+nohup bash ui/tool/build_apk.sh 开洋宝宝_v100.apk &
+```
+
+构建产物序列最高到 `开洋宝宝_v100.apk`，没有任何 `v101+` 或 `1.6.1+` 的记录。
+
+**结论：版本一致。** 恢复的源码正是 `versionCode=100 / versionName=1.6.0` 这一版，
+就是手机上安装的那个包。不存在「源码比装机新」或「装机比源码新」的问题。
+
+### 但"版本一致"不等于"代码完全一致"
+
+必须说清楚这两件事的区别：
+
+| 层面 | 结论 |
+|---|---|
+| 版本号 | `1.6.0+100` 对齐，APK 的 versionCode 100 / versionName 1.6.0 |
+| 公开方法名 | 18 个业务类、363 个方法，零缺失（见下节验证） |
+| 字节级一致 | **无法验证**。手工拼接的括号修复、注释顺序可能与原文件不同 |
+| 运行行为 | **未验证**。没重打包、没安装、没看日志 |
+
+所以可以说"这是 1.6.0+100 的源码"，但不能说"这是原样字节相同的源码"。
+
+### 装机包的真实结构
+
+```
+base.apk (17.9 MB)
+├── classes.dex        1.03 MB   ← Xposed 代码 + R8 混淆
+├── assets/xposed_init  "com.battstat.Hook"
+└── assets/flutter_assets/...    ← 设置界面是 Flutter 写的
+```
+
+`MainActivity` 是 `FlutterActivity` 子类，实现 `configureFlutterEngine`。
+所以这个模块 = **Xposed hook 主体（Java）+ Flutter 设置界面（Dart）**。
+恢复的 21 个 java 只覆盖前者，Flutter UI 部分没有源码。
+
+## 装机运行状态（来自 /sdcard/Download/battstat_log.txt）
+
+日志 1867 行，最后写入 2026-11-29 09:52（就在本次对话期间），模块**正在运行**：
+
+```
+11-29 09:00:42.803  loader: lp=false resolved=true same=false name=dalvik.system.PathClassLoader
+11-29 09:00:42.810  step: hookContext done
+11-29 09:00:42.819  step: hookInflate done
+11-29 09:00:42.819  FOUND: com.android.systemui.statusbar.views.MiuiClock (super=android.widget.TextView)
+11-29 09:00:42.820  methods: setClockMode(int) updateClockVisibility() updateTime()
+11-29 09:00:42.822  step: hookClock done
+11-29 09:00:42.823  StackedSignal: install 跳过，已装过
+11-29 09:00:42.825  step: StackedSignal.install returned
+11-29 09:00:42.828  step: SettingsObserver.install returned
+11-29 08:59:29.927  StackedSignal: 订阅表 1 张卡 [2]
+11-27 10:01:15.337  Rust: .so 加载失败，使用 Java 实现
+```
+
+四个 hook 安装点全部 `done`，`MiuiClock` 类定位成功，`Rust` 按预期降级到 Java。
+
+**但有一个必须先确认的现象**：
+
+```
+$ grep -oE 'rendered=[0-9]+' battstat_log.txt | sort | uniq -c
+   1281 rendered=0
+```
+
+1281 条 `refreshClocks` 记录里，**`rendered` 全部是 0**，`restored=4` 全部是 4。
+即：hook 装上了、时钟对象也找到了，但每一轮都在"恢复原样"而不是"渲染自定义样式"。
+
+这与 `battstat_prefs.txt` 里 `system_statusbar_clock_custom_enable=1` 矛盾——
+开关是开的，但实际没渲染。可能的解释：
+
+1. 配置读取路径在 SystemUI 进程里失败（文件读不到 / Global 读不到）
+2. `ClockView.render()` 内部条件判断把渲染跳过了
+3. `rendered` 字段的语义不是"成功渲染次数"，而是别的含义
+
+**这一条我没有查证，不能下结论。** 要定位得读 `ClockView.renderInner()`
+和 `Hook.refreshClocks()` 里的计数逻辑。
+
 ## 目标机环境事实（来自上一轮，本轮未复核）
 
 - SystemUI 上报 `packageName == "system"`，不是 `com.android.systemui`——漏判会导致全部功能失效
