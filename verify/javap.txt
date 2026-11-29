@@ -1,0 +1,1568 @@
+Compiled from "ClockFormat.java"
+public final class com.battstat.ClockFormat {
+  private com.battstat.ClockFormat();
+    descriptor: ()V
+
+  public static java.lang.String periodLabel(int, int);
+    descriptor: (II)Ljava/lang/String;
+
+  public static java.lang.String decorate(java.lang.String, java.lang.String, int);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;I)Ljava/lang/String;
+
+  static int findFirstHourField(java.lang.String);
+    descriptor: (Ljava/lang/String;)I
+
+  static int findTimeFieldEnd(java.lang.String, int);
+    descriptor: (Ljava/lang/String;I)I
+
+  private static boolean isTimeField(char);
+    descriptor: (C)Z
+
+  public static boolean needsSecondTicks(java.lang.String);
+    descriptor: (Ljava/lang/String;)Z
+
+  public static long refreshDelayMillis(java.lang.String, long);
+    descriptor: (Ljava/lang/String;J)J
+
+  public static java.lang.String applyLineBreaks(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+}
+Compiled from "ClockLocation.java"
+public final class com.battstat.ClockLocation {
+  public final java.lang.String name;
+    descriptor: Ljava/lang/String;
+  public final java.lang.String enableKey;
+    descriptor: Ljava/lang/String;
+  public final java.lang.String formatKey;
+    descriptor: Ljava/lang/String;
+  public final java.lang.String periodStyleKey;
+    descriptor: Ljava/lang/String;
+  public final java.lang.String periodPositionKey;
+    descriptor: Ljava/lang/String;
+  public final java.lang.String gravityKey;
+    descriptor: Ljava/lang/String;
+  public final java.lang.String textSizeKey;
+    descriptor: Ljava/lang/String;
+  public final java.lang.String fontStyleKey;
+    descriptor: Ljava/lang/String;
+  public final java.lang.String textStyleKey;
+    descriptor: Ljava/lang/String;
+  public final java.lang.String fontWeightKey;
+    descriptor: Ljava/lang/String;
+  public final java.lang.String customColorKey;
+    descriptor: Ljava/lang/String;
+  public final java.lang.String defaultFont;
+    descriptor: Ljava/lang/String;
+  public final int defaultTextStyle;
+    descriptor: I
+  public final boolean isShade;
+    descriptor: Z
+  public static final com.battstat.ClockLocation STATUS_BAR;
+    descriptor: Lcom/battstat/ClockLocation;
+  public static final com.battstat.ClockLocation NOTIFICATION_SHADE;
+    descriptor: Lcom/battstat/ClockLocation;
+  private com.battstat.ClockLocation(java.lang.String, java.lang.String, boolean, java.lang.String, int);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;I)V
+
+  public java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+
+  static {};
+    descriptor: ()V
+}
+Compiled from "ClockView.java"
+class com.battstat.ClockView$State$1 implements java.lang.Runnable {
+  final android.widget.TextView val$clock;
+    descriptor: Landroid/widget/TextView;
+  final com.battstat.ClockView$State this$0;
+    descriptor: Lcom/battstat/ClockView$State;
+  com.battstat.ClockView$State$1();
+    descriptor: (Lcom/battstat/ClockView$State;Landroid/widget/TextView;)V
+
+  public void run();
+    descriptor: ()V
+}
+Compiled from "ClockView.java"
+public final class com.battstat.ClockView$State {
+  final com.battstat.ClockLocation loc;
+    descriptor: Lcom/battstat/ClockLocation;
+  boolean captured;
+    descriptor: Z
+  boolean applied;
+    descriptor: Z
+  boolean rendering;
+    descriptor: Z
+  boolean firstRustLog;
+    descriptor: Z
+  int originalGravity;
+    descriptor: I
+  int originalMaxLines;
+    descriptor: I
+  float originalTextSize;
+    descriptor: F
+  android.graphics.Typeface originalTypeface;
+    descriptor: Landroid/graphics/Typeface;
+  java.lang.String originalText;
+    descriptor: Ljava/lang/String;
+  final java.lang.Runnable tick;
+    descriptor: Ljava/lang/Runnable;
+  com.battstat.ClockView$State(android.widget.TextView, com.battstat.ClockLocation);
+    descriptor: (Landroid/widget/TextView;Lcom/battstat/ClockLocation;)V
+}
+Compiled from "ClockView.java"
+public final class com.battstat.ClockView {
+  private static final java.lang.String TAG;
+    descriptor: Ljava/lang/String;
+  private static final int ID_CLOCK;
+    descriptor: I
+  private static int sIdClock;
+    descriptor: I
+  private static int sIdBig;
+    descriptor: I
+  private static int sIdHoriz;
+    descriptor: I
+  private com.battstat.ClockView();
+    descriptor: ()V
+
+  public static com.battstat.ClockLocation locate(android.widget.TextView);
+    descriptor: (Landroid/widget/TextView;)Lcom/battstat/ClockLocation;
+
+  public static void capture(com.battstat.ClockView$State, android.widget.TextView);
+    descriptor: (Lcom/battstat/ClockView$State;Landroid/widget/TextView;)V
+
+  public static boolean render(com.battstat.ClockView$State, android.widget.TextView);
+    descriptor: (Lcom/battstat/ClockView$State;Landroid/widget/TextView;)Z
+
+  private static boolean renderInner(com.battstat.ClockView$State, android.widget.TextView, android.content.Context, android.content.ContentResolver, com.battstat.ClockLocation);
+    descriptor: (Lcom/battstat/ClockView$State;Landroid/widget/TextView;Landroid/content/Context;Landroid/content/ContentResolver;Lcom/battstat/ClockLocation;)Z
+
+  public static void restore(com.battstat.ClockView$State, android.widget.TextView);
+    descriptor: (Lcom/battstat/ClockView$State;Landroid/widget/TextView;)V
+
+  private static java.lang.String buildClockText(android.widget.TextView, android.content.Context, java.lang.String, int, int);
+    descriptor: (Landroid/widget/TextView;Landroid/content/Context;Ljava/lang/String;II)Ljava/lang/String;
+
+  private static java.lang.String fallback(java.lang.String, java.lang.String, int, int);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;II)Ljava/lang/String;
+
+  private static int currentHour(android.widget.TextView);
+    descriptor: (Landroid/widget/TextView;)I
+
+  static {};
+    descriptor: ()V
+}
+Compiled from "FontWeight.java"
+public final class com.battstat.FontWeight {
+  public static final int MIN;
+    descriptor: I
+  public static final int MAX;
+    descriptor: I
+  public static final int DEF;
+    descriptor: I
+  private static final float STROKE_K;
+    descriptor: F
+  private static final float THIN_K;
+    descriptor: F
+  private static volatile java.lang.String sLastWeightSig;
+    descriptor: Ljava/lang/String;
+  private com.battstat.FontWeight();
+    descriptor: ()V
+
+  public static int get(android.content.ContentResolver);
+    descriptor: (Landroid/content/ContentResolver;)I
+
+  private static boolean isItalic(int);
+    descriptor: (I)Z
+
+  public static android.graphics.Typeface build(java.lang.String, int, int);
+    descriptor: (Ljava/lang/String;II)Landroid/graphics/Typeface;
+
+  public static void apply(android.widget.TextView, java.lang.String, int, int);
+    descriptor: (Landroid/widget/TextView;Ljava/lang/String;II)V
+
+  public static void applyStroke(android.widget.TextView, int);
+    descriptor: (Landroid/widget/TextView;I)V
+
+  static {};
+    descriptor: ()V
+}
+Compiled from "Hook.java"
+class com.battstat.Hook$1 extends de.robv.android.xposed.XC_MethodHook {
+  final java.lang.ClassLoader val$cl;
+    descriptor: Ljava/lang/ClassLoader;
+  com.battstat.Hook$1(java.lang.ClassLoader);
+    descriptor: (Ljava/lang/ClassLoader;)V
+
+  protected void afterHookedMethod(de.robv.android.xposed.XC_MethodHook$MethodHookParam);
+    descriptor: (Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)V
+}
+Compiled from "Hook.java"
+class com.battstat.Hook$2 extends de.robv.android.xposed.XC_MethodHook {
+  final com.battstat.Hook this$0;
+    descriptor: Lcom/battstat/Hook;
+  com.battstat.Hook$2(com.battstat.Hook);
+    descriptor: (Lcom/battstat/Hook;)V
+
+  protected void afterHookedMethod(de.robv.android.xposed.XC_MethodHook$MethodHookParam);
+    descriptor: (Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)V
+}
+Compiled from "Hook.java"
+class com.battstat.Hook$3 extends de.robv.android.xposed.XC_MethodHook {
+  final com.battstat.Hook this$0;
+    descriptor: Lcom/battstat/Hook;
+  com.battstat.Hook$3(com.battstat.Hook);
+    descriptor: (Lcom/battstat/Hook;)V
+
+  protected void afterHookedMethod(de.robv.android.xposed.XC_MethodHook$MethodHookParam);
+    descriptor: (Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)V
+}
+Compiled from "Hook.java"
+class com.battstat.Hook$4 extends de.robv.android.xposed.XC_MethodHook {
+  final com.battstat.Hook this$0;
+    descriptor: Lcom/battstat/Hook;
+  com.battstat.Hook$4(com.battstat.Hook);
+    descriptor: (Lcom/battstat/Hook;)V
+
+  protected void afterHookedMethod(de.robv.android.xposed.XC_MethodHook$MethodHookParam);
+    descriptor: (Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)V
+}
+Compiled from "Hook.java"
+class com.battstat.Hook$5 extends de.robv.android.xposed.XC_MethodHook {
+  final com.battstat.Hook this$0;
+    descriptor: Lcom/battstat/Hook;
+  com.battstat.Hook$5(com.battstat.Hook);
+    descriptor: (Lcom/battstat/Hook;)V
+
+  protected void afterHookedMethod(de.robv.android.xposed.XC_MethodHook$MethodHookParam);
+    descriptor: (Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)V
+}
+Compiled from "Hook.java"
+public class com.battstat.Hook implements de.robv.android.xposed.IXposedHookLoadPackage {
+  private static final java.lang.String TAG;
+    descriptor: Ljava/lang/String;
+  private static final java.lang.String PKG_SYSTEMUI;
+    descriptor: Ljava/lang/String;
+  private static final java.lang.String PKG_SETTINGS;
+    descriptor: Ljava/lang/String;
+  private static final java.lang.String CLS_CLOCK;
+    descriptor: Ljava/lang/String;
+  private static final java.lang.String CLS_CLOCK_ALT;
+    descriptor: Ljava/lang/String;
+  private static final java.lang.String CLS_MIUI_SETTINGS;
+    descriptor: Ljava/lang/String;
+  private static final java.util.Map<java.lang.Object, com.battstat.ClockView$State> CLOCK_STATES;
+    descriptor: Ljava/util/Map;
+  private static android.content.Context sCtx;
+    descriptor: Landroid/content/Context;
+  private static boolean sRustOk;
+    descriptor: Z
+  private static boolean sRustTried;
+    descriptor: Z
+  private static final java.lang.String CLS_HOST_FRAGMENT;
+    descriptor: Ljava/lang/String;
+  public com.battstat.Hook();
+    descriptor: ()V
+
+  private static boolean isSystemUiProcess(de.robv.android.xposed.callbacks.XC_LoadPackage$LoadPackageParam);
+    descriptor: (Lde/robv/android/xposed/callbacks/XC_LoadPackage$LoadPackageParam;)Z
+
+  private static java.lang.ClassLoader resolveLoader(java.lang.ClassLoader);
+    descriptor: (Ljava/lang/ClassLoader;)Ljava/lang/ClassLoader;
+
+  private static boolean canSeeSystemUi(java.lang.ClassLoader);
+    descriptor: (Ljava/lang/ClassLoader;)Z
+
+  private static java.lang.ClassLoader probeLoader(int);
+    descriptor: (I)Ljava/lang/ClassLoader;
+
+  public static android.content.Context currentContext();
+    descriptor: ()Landroid/content/Context;
+
+  private static void hookContext(java.lang.ClassLoader);
+    descriptor: (Ljava/lang/ClassLoader;)V
+
+  private static void initRust(java.lang.ClassLoader, android.content.Context, java.lang.String);
+    descriptor: (Ljava/lang/ClassLoader;Landroid/content/Context;Ljava/lang/String;)V
+
+  private static java.io.File extractSo(android.content.Context);
+    descriptor: (Landroid/content/Context;)Ljava/io/File;
+
+  private static java.lang.String moduleApkPath();
+    descriptor: ()Ljava/lang/String;
+
+  public static boolean rustReady();
+    descriptor: ()Z
+
+  public static void refreshClocks();
+    descriptor: ()V
+
+  public void handleLoadPackage(de.robv.android.xposed.callbacks.XC_LoadPackage$LoadPackageParam) throws java.lang.Throwable;
+    descriptor: (Lde/robv/android/xposed/callbacks/XC_LoadPackage$LoadPackageParam;)V
+
+  private void hookInflate();
+    descriptor: ()V
+
+  private void hookClock(java.lang.ClassLoader);
+    descriptor: (Ljava/lang/ClassLoader;)V
+
+  private void hookSettingsPage(java.lang.ClassLoader);
+    descriptor: (Ljava/lang/ClassLoader;)V
+
+  private java.lang.Class<?> tryFind(java.lang.ClassLoader, java.lang.String);
+    descriptor: (Ljava/lang/ClassLoader;Ljava/lang/String;)Ljava/lang/Class;
+
+  private void hookSettingsHeader(java.lang.ClassLoader);
+    descriptor: (Ljava/lang/ClassLoader;)V
+
+  static {};
+    descriptor: ()V
+}
+Compiled from "LiveRefresh.java"
+public final class com.battstat.LiveRefresh {
+  private static volatile java.lang.ref.WeakReference<android.view.View> sRoot;
+    descriptor: Ljava/lang/ref/WeakReference;
+  private com.battstat.LiveRefresh();
+    descriptor: ()V
+
+  public static void rememberRoot(android.view.View);
+    descriptor: (Landroid/view/View;)V
+
+  public static android.view.View root();
+    descriptor: ()Landroid/view/View;
+
+  public static void nudge();
+    descriptor: ()V
+}
+Compiled from "PowerView.java"
+class com.battstat.PowerView$1 extends de.robv.android.xposed.XC_MethodHook {
+  final boolean val$exact;
+    descriptor: Z
+  com.battstat.PowerView$1(boolean);
+    descriptor: (Z)V
+
+  protected void afterHookedMethod(de.robv.android.xposed.XC_MethodHook$MethodHookParam);
+    descriptor: (Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)V
+}
+Compiled from "PowerView.java"
+class com.battstat.PowerView$2 implements java.lang.Runnable {
+  final android.widget.TextView val$tv;
+    descriptor: Landroid/widget/TextView;
+  com.battstat.PowerView$2();
+    descriptor: (Landroid/widget/TextView;)V
+
+  public void run();
+    descriptor: ()V
+}
+Compiled from "PowerView.java"
+public final class com.battstat.PowerView {
+  private static final java.lang.String TAG;
+    descriptor: Ljava/lang/String;
+  private static final java.lang.String ID_LEFT_CONTAINER;
+    descriptor: Ljava/lang/String;
+  private static final java.lang.String ID_NOTIF_ICON_AREA;
+    descriptor: Ljava/lang/String;
+  private static final java.lang.String PKG_SYSTEMUI;
+    descriptor: Ljava/lang/String;
+  private static final long REFRESH_MS;
+    descriptor: J
+  private static final java.lang.String VIEW_TAG;
+    descriptor: Ljava/lang/String;
+  private static int sIdLeft;
+    descriptor: I
+  private static int sIdNotif;
+    descriptor: I
+  private static boolean sPrefsProbed;
+    descriptor: Z
+  private static boolean sDisabledLogged;
+    descriptor: Z
+  private static boolean sShownLogged;
+    descriptor: Z
+  private static volatile java.lang.String sLastSizeSig;
+    descriptor: Ljava/lang/String;
+  private static volatile java.lang.String sLastFinalSig;
+    descriptor: Ljava/lang/String;
+  private static volatile android.widget.TextView sClock;
+    descriptor: Landroid/widget/TextView;
+  private static volatile android.widget.TextView sActive;
+    descriptor: Landroid/widget/TextView;
+  private static volatile boolean sSyncing;
+    descriptor: Z
+  private static volatile boolean sTintHooked;
+    descriptor: Z
+  private com.battstat.PowerView();
+    descriptor: ()V
+
+  static void bindClock(android.view.View);
+    descriptor: (Landroid/view/View;)V
+
+  private static android.widget.TextView findClock(android.view.View, java.lang.Class<?>, int);
+    descriptor: (Landroid/view/View;Ljava/lang/Class;I)Landroid/widget/TextView;
+
+  private static int countClocks(android.view.View, java.lang.Class<?>, int, java.lang.StringBuilder);
+    descriptor: (Landroid/view/View;Ljava/lang/Class;ILjava/lang/StringBuilder;)I
+
+  static int clockTint();
+    descriptor: ()I
+
+  static void refreshNow();
+    descriptor: ()V
+
+  static void syncTint(int);
+    descriptor: (I)V
+
+  static void hookClockTint(java.lang.Class<?>);
+    descriptor: (Ljava/lang/Class;)V
+
+  public static void tryAttach(android.view.View);
+    descriptor: (Landroid/view/View;)V
+
+  private static android.widget.TextView buildTextView(android.content.Context);
+    descriptor: (Landroid/content/Context;)Landroid/widget/TextView;
+
+  private static int dp(android.content.Context, float);
+    descriptor: (Landroid/content/Context;F)I
+
+  private static void startRefresh(android.widget.TextView);
+    descriptor: (Landroid/widget/TextView;)V
+
+  private static void update(android.widget.TextView);
+    descriptor: (Landroid/widget/TextView;)V
+
+  static java.lang.String oneLine(int, int, int);
+    descriptor: (III)Ljava/lang/String;
+
+  static java.lang.String formatPowerText(int, int, int);
+    descriptor: (III)Ljava/lang/String;
+
+  static {};
+    descriptor: ()V
+}
+Compiled from "Prefs.java"
+public final class com.battstat.Prefs {
+  public static final java.lang.String KEY_POWER_ENABLE;
+    descriptor: Ljava/lang/String;
+  public static final java.lang.String KEY_ONLY_CHARGE;
+    descriptor: Ljava/lang/String;
+  public static final java.lang.String KEY_FONT_STYLE;
+    descriptor: Ljava/lang/String;
+  public static final java.lang.String KEY_TEXT_STYLE;
+    descriptor: Ljava/lang/String;
+  public static final java.lang.String KEY_TEXT_SIZE;
+    descriptor: Ljava/lang/String;
+  public static final java.lang.String KEY_LINE_SPACING;
+    descriptor: Ljava/lang/String;
+  public static final java.lang.String KEY_FONT_WEIGHT;
+    descriptor: Ljava/lang/String;
+  public static final boolean DEF_ENABLE;
+    descriptor: Z
+  public static final boolean DEF_ONLY_CHARGE;
+    descriptor: Z
+  public static final java.lang.String DEF_FONT_STYLE;
+    descriptor: Ljava/lang/String;
+  public static final int DEF_TEXT_STYLE;
+    descriptor: I
+  public static final int DEF_TEXT_SIZE;
+    descriptor: I
+  public static final int DEF_LINE_SPACING_PCT;
+    descriptor: I
+  public static final java.lang.String SHARED_STORE;
+    descriptor: Ljava/lang/String;
+  private static volatile java.lang.String sStore;
+    descriptor: Ljava/lang/String;
+  private static final java.lang.String MIGRATE_FLAG;
+    descriptor: Ljava/lang/String;
+  public static volatile java.lang.String lastWriteError;
+    descriptor: Ljava/lang/String;
+  private static java.util.Properties sCache;
+    descriptor: Ljava/util/Properties;
+  private static long sCacheStamp;
+    descriptor: J
+  private static long sCacheLen;
+    descriptor: J
+  public static final java.lang.String GLOBAL_PREFIX;
+    descriptor: Ljava/lang/String;
+  public static final java.lang.String KEY_STACKED_SIGNAL;
+    descriptor: Ljava/lang/String;
+  public static final java.lang.String KEY_STACKED_SCALE;
+    descriptor: Ljava/lang/String;
+  public static java.lang.String sharedStorePath(android.content.Context);
+    descriptor: (Landroid/content/Context;)Ljava/lang/String;
+
+  private static java.lang.String pkgOf(android.content.Context);
+    descriptor: (Landroid/content/Context;)Ljava/lang/String;
+
+  public static boolean hasAllFilesAccess(android.content.Context);
+    descriptor: (Landroid/content/Context;)Z
+
+  public static void adoptSharedPath(android.content.Context);
+    descriptor: (Landroid/content/Context;)V
+
+  private static boolean copyInto(java.io.File, java.io.File);
+    descriptor: (Ljava/io/File;Ljava/io/File;)Z
+
+  public static void setStorePath(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  public static java.lang.String storePath();
+    descriptor: ()Ljava/lang/String;
+
+  private com.battstat.Prefs();
+    descriptor: ()V
+
+  private static java.util.Properties load();
+    descriptor: ()Ljava/util/Properties;
+
+  private static void invalidate();
+    descriptor: ()V
+
+  public static long fileStamp();
+    descriptor: ()J
+
+  private static java.lang.String readFromFile(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+
+  private static java.lang.String readFromGlobal(android.content.ContentResolver, java.lang.String);
+    descriptor: (Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;
+
+  private static boolean writeToGlobal(android.content.ContentResolver, java.lang.String, java.lang.String);
+    descriptor: (Landroid/content/ContentResolver;Ljava/lang/String;Ljava/lang/String;)Z
+
+  private static void removeFromGlobal(android.content.ContentResolver, java.lang.String);
+    descriptor: (Landroid/content/ContentResolver;Ljava/lang/String;)V
+
+  private static void writeToFile(java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;)V
+
+  private static void removeFromFile(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  public static void migrateIfNeeded(android.content.ContentResolver);
+    descriptor: (Landroid/content/ContentResolver;)V
+
+  public static int getInt(android.content.ContentResolver, java.lang.String, int);
+    descriptor: (Landroid/content/ContentResolver;Ljava/lang/String;I)I
+
+  public static java.lang.String getString(android.content.ContentResolver, java.lang.String, java.lang.String);
+    descriptor: (Landroid/content/ContentResolver;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+  public static boolean getBool(android.content.ContentResolver, java.lang.String, boolean);
+    descriptor: (Landroid/content/ContentResolver;Ljava/lang/String;Z)Z
+
+  public static boolean putInt(android.content.ContentResolver, java.lang.String, int);
+    descriptor: (Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+
+  public static boolean putString(android.content.ContentResolver, java.lang.String, java.lang.String);
+    descriptor: (Landroid/content/ContentResolver;Ljava/lang/String;Ljava/lang/String;)Z
+
+  public static void remove(android.content.ContentResolver, java.lang.String);
+    descriptor: (Landroid/content/ContentResolver;Ljava/lang/String;)V
+
+  public static boolean canWrite(android.content.Context);
+    descriptor: (Landroid/content/Context;)Z
+
+  public static java.lang.String diagnose(android.content.ContentResolver);
+    descriptor: (Landroid/content/ContentResolver;)Ljava/lang/String;
+
+  public static boolean powerEnabled(android.content.ContentResolver);
+    descriptor: (Landroid/content/ContentResolver;)Z
+
+  public static boolean onlyChargeShow(android.content.ContentResolver);
+    descriptor: (Landroid/content/ContentResolver;)Z
+
+  public static float lineSpacing(android.content.ContentResolver);
+    descriptor: (Landroid/content/ContentResolver;)F
+
+  public static boolean stackedSignal(android.content.ContentResolver);
+    descriptor: (Landroid/content/ContentResolver;)Z
+
+  public static float stackedSignalScale(android.content.ContentResolver);
+    descriptor: (Landroid/content/ContentResolver;)F
+
+  public static boolean clockEnabled(android.content.ContentResolver, com.battstat.ClockLocation);
+    descriptor: (Landroid/content/ContentResolver;Lcom/battstat/ClockLocation;)Z
+
+  public static java.lang.String clockFormat(android.content.ContentResolver, com.battstat.ClockLocation);
+    descriptor: (Landroid/content/ContentResolver;Lcom/battstat/ClockLocation;)Ljava/lang/String;
+
+  public static int clockPeriodStyle(android.content.ContentResolver, com.battstat.ClockLocation);
+    descriptor: (Landroid/content/ContentResolver;Lcom/battstat/ClockLocation;)I
+
+  public static int clockPeriodPosition(android.content.ContentResolver, com.battstat.ClockLocation);
+    descriptor: (Landroid/content/ContentResolver;Lcom/battstat/ClockLocation;)I
+
+  public static int clockGravity(android.content.ContentResolver, com.battstat.ClockLocation);
+    descriptor: (Landroid/content/ContentResolver;Lcom/battstat/ClockLocation;)I
+
+  public static int clockTextSize(android.content.ContentResolver, com.battstat.ClockLocation);
+    descriptor: (Landroid/content/ContentResolver;Lcom/battstat/ClockLocation;)I
+
+  public static java.lang.String clockFontStyle(android.content.ContentResolver, com.battstat.ClockLocation);
+    descriptor: (Landroid/content/ContentResolver;Lcom/battstat/ClockLocation;)Ljava/lang/String;
+
+  public static int clockTextStyle(android.content.ContentResolver, com.battstat.ClockLocation);
+    descriptor: (Landroid/content/ContentResolver;Lcom/battstat/ClockLocation;)I
+
+  public static int clockCustomColor(android.content.ContentResolver, com.battstat.ClockLocation);
+    descriptor: (Landroid/content/ContentResolver;Lcom/battstat/ClockLocation;)I
+
+  static {};
+    descriptor: ()V
+}
+Compiled from "RustBridge.java"
+public final class com.battstat.RustBridge {
+  private static android.content.Context sContext;
+    descriptor: Landroid/content/Context;
+  private com.battstat.RustBridge();
+    descriptor: ()V
+
+  public static native boolean init(java.lang.String);
+    descriptor: (Ljava/lang/String;)Z
+
+  public static native java.lang.String version();
+    descriptor: ()Ljava/lang/String;
+
+  public static native void setLogFile(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  public static native java.lang.String logFilePath();
+    descriptor: ()Ljava/lang/String;
+
+  public static native void log(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  public static native boolean onClockRender(android.widget.TextView, int, int, int, int);
+    descriptor: (Landroid/widget/TextView;IIII)Z
+
+  public static native void onPowerAttach(android.widget.TextView, boolean);
+    descriptor: (Landroid/widget/TextView;Z)V
+
+  public static native void onBatteryChanged(int, int, int, int, boolean);
+    descriptor: (IIIIZ)V
+
+  public static native void onClockTintChanged(int);
+    descriptor: (I)V
+
+  public static native void onSettingsChanged(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  public static native int onSignalResId(int, int);
+    descriptor: (II)I
+
+  public static android.content.Context context();
+    descriptor: ()Landroid/content/Context;
+
+  public static void setContext(android.content.Context);
+    descriptor: (Landroid/content/Context;)V
+
+  public static int getSettingInt(java.lang.String, int);
+    descriptor: (Ljava/lang/String;I)I
+
+  public static java.lang.String getSettingString(java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+  public static boolean getSettingBool(java.lang.String, boolean);
+    descriptor: (Ljava/lang/String;Z)Z
+
+  public static int readPrefInt(java.lang.String, int);
+    descriptor: (Ljava/lang/String;I)I
+
+  public static boolean putSettingInt(java.lang.String, int);
+    descriptor: (Ljava/lang/String;I)Z
+
+  public static boolean putSettingString(java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;)Z
+
+  public static android.graphics.Typeface typeface(java.lang.String, int);
+    descriptor: (Ljava/lang/String;I)Landroid/graphics/Typeface;
+
+  public static float dpToPx(float);
+    descriptor: (F)F
+
+  public static void postToMain(java.lang.Runnable);
+    descriptor: (Ljava/lang/Runnable;)V
+
+  public static native java.lang.String menuJson();
+    descriptor: ()Ljava/lang/String;
+
+  public static native boolean setConfig(java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;)Z
+
+  public static native java.lang.String engineInfo();
+    descriptor: ()Ljava/lang/String;
+
+  public static void requestStatusBarRelayout();
+    descriptor: ()V
+
+  public static boolean initForUi(android.content.Context);
+    descriptor: (Landroid/content/Context;)Z
+}
+Compiled from "SelfCheck.java"
+public final class com.battstat.SelfCheck {
+  private static final java.lang.String TAG;
+    descriptor: Ljava/lang/String;
+  private static final long MAX_BYTES;
+    descriptor: J
+  private static final java.text.SimpleDateFormat TS;
+    descriptor: Ljava/text/SimpleDateFormat;
+  private static java.io.File sFile;
+    descriptor: Ljava/io/File;
+  private static boolean sResolved;
+    descriptor: Z
+  private static boolean sXposedProbed;
+    descriptor: Z
+  private static java.lang.reflect.Method sXposedLog;
+    descriptor: Ljava/lang/reflect/Method;
+  private static final java.lang.String[] CANDIDATES;
+    descriptor: [Ljava/lang/String;
+  private static final java.util.Map<java.lang.String, java.lang.Object[]> THROTTLE;
+    descriptor: Ljava/util/Map;
+  private static final long THROTTLE_MS;
+    descriptor: J
+  private com.battstat.SelfCheck();
+    descriptor: ()V
+
+  private static void xposedLog(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  private static java.io.File resolve(android.content.Context);
+    descriptor: (Landroid/content/Context;)Ljava/io/File;
+
+  private static void truncateKeepTail(java.io.File, long);
+    descriptor: (Ljava/io/File;J)V
+
+  private static byte[] findLastBootBlock(java.io.File, long, int);
+    descriptor: (Ljava/io/File;JI)[B
+
+  private static int lastIndexOf(byte[], byte[]);
+    descriptor: ([B[B)I
+
+  private static boolean probe(java.io.File);
+    descriptor: (Ljava/io/File;)Z
+
+  public static void log(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  public static void logThrottled(java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;)V
+
+  public static void init(android.content.Context);
+    descriptor: (Landroid/content/Context;)V
+
+  public static void section(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  public static java.io.File logFile();
+    descriptor: ()Ljava/io/File;
+
+  public static boolean logContains(java.lang.String);
+    descriptor: (Ljava/lang/String;)Z
+
+  static {};
+    descriptor: ()V
+}
+Compiled from "SettingsActivity.java"
+public class com.battstat.SettingsActivity extends android.app.Activity {
+  private static final java.lang.String FLUTTER_ACTIVITY;
+    descriptor: Ljava/lang/String;
+  private static final java.lang.String HOST_FRAGMENT;
+    descriptor: Ljava/lang/String;
+  public com.battstat.SettingsActivity();
+    descriptor: ()V
+
+  protected void onCreate(android.os.Bundle);
+    descriptor: (Landroid/os/Bundle;)V
+
+  private boolean hasFlutterUi();
+    descriptor: ()Z
+
+  private boolean openFlutter();
+    descriptor: ()Z
+
+  private boolean openSystemSettingsPage();
+    descriptor: ()Z
+
+  private java.lang.String moduleVersion();
+    descriptor: ()Ljava/lang/String;
+}
+Compiled from "SettingsEntry.java"
+public final class com.battstat.SettingsEntry {
+  private static final java.lang.String TAG;
+    descriptor: Ljava/lang/String;
+  public static final java.lang.String APP_NAME;
+    descriptor: Ljava/lang/String;
+  public static final java.lang.String PKG_SINGLE;
+    descriptor: Ljava/lang/String;
+  public static final java.lang.String PKG_MODULE;
+    descriptor: Ljava/lang/String;
+  private static final java.lang.String[] PKG_CANDIDATES;
+    descriptor: [Ljava/lang/String;
+  private static volatile java.lang.String sResolvedPkg;
+    descriptor: Ljava/lang/String;
+  private static final java.lang.String HEADER_CLASS;
+    descriptor: Ljava/lang/String;
+  private static final java.lang.String MARKER_ACTION;
+    descriptor: Ljava/lang/String;
+  public static final java.lang.String KEY_ENTRY_VISIBLE;
+    descriptor: Ljava/lang/String;
+  public static java.lang.String modulePackage(android.content.Context);
+    descriptor: (Landroid/content/Context;)Ljava/lang/String;
+
+  private com.battstat.SettingsEntry();
+    descriptor: ()V
+
+  private static boolean entryEnabled(android.content.Context);
+    descriptor: (Landroid/content/Context;)Z
+
+  public static void install(android.content.Context, java.util.List<?>);
+    descriptor: (Landroid/content/Context;Ljava/util/List;)V
+
+  private static boolean alreadyInstalled(java.util.List<?>);
+    descriptor: (Ljava/util/List;)Z
+
+  private static boolean isMutable(java.util.List<?>);
+    descriptor: (Ljava/util/List;)Z
+
+  private static int findAnchorIndex(android.content.Context, java.util.List<?>);
+    descriptor: (Landroid/content/Context;Ljava/util/List;)I
+
+  private static java.lang.String idResourceName(android.content.Context, java.lang.Object);
+    descriptor: (Landroid/content/Context;Ljava/lang/Object;)Ljava/lang/String;
+
+  private static java.lang.Object buildHeader(android.content.Context);
+    descriptor: (Landroid/content/Context;)Ljava/lang/Object;
+
+  private static boolean applyIcon(android.content.Context, java.lang.Object);
+    descriptor: (Landroid/content/Context;Ljava/lang/Object;)Z
+
+  private static int iconResourceId(android.content.Context);
+    descriptor: (Landroid/content/Context;)I
+
+  private static java.lang.Object readField(java.lang.Object, java.lang.String);
+    descriptor: (Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+  private static boolean setFieldSmart(java.lang.Object, java.lang.String, java.lang.Object);
+    descriptor: (Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)Z
+
+  private static java.lang.Object coerce(java.lang.Class<?>, java.lang.Object);
+    descriptor: (Ljava/lang/Class;Ljava/lang/Object;)Ljava/lang/Object;
+
+  private static java.lang.reflect.Field findField(java.lang.Class<?>, java.lang.String);
+    descriptor: (Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;
+
+  static {};
+    descriptor: ()V
+}
+Compiled from "SettingsObserver.java"
+class com.battstat.SettingsObserver$1 extends android.database.ContentObserver {
+  com.battstat.SettingsObserver$1(android.os.Handler);
+    descriptor: (Landroid/os/Handler;)V
+
+  public void onChange(boolean);
+    descriptor: (Z)V
+
+  public void onChange(boolean, android.net.Uri);
+    descriptor: (ZLandroid/net/Uri;)V
+}
+Compiled from "SettingsObserver.java"
+class com.battstat.SettingsObserver$2 extends android.database.ContentObserver {
+  com.battstat.SettingsObserver$2(android.os.Handler);
+    descriptor: (Landroid/os/Handler;)V
+
+  public void onChange(boolean);
+    descriptor: (Z)V
+
+  public void onChange(boolean, android.net.Uri);
+    descriptor: (ZLandroid/net/Uri;)V
+}
+Compiled from "SettingsObserver.java"
+class com.battstat.SettingsObserver$3 implements java.lang.Runnable {
+  final android.os.Handler val$h;
+    descriptor: Landroid/os/Handler;
+  com.battstat.SettingsObserver$3();
+    descriptor: (Landroid/os/Handler;)V
+
+  public void run();
+    descriptor: ()V
+}
+Compiled from "SettingsObserver.java"
+public final class com.battstat.SettingsObserver {
+  private static final long POLL_MS;
+    descriptor: J
+  private static volatile boolean sInstalled;
+    descriptor: Z
+  private static volatile long sLastStamp;
+    descriptor: J
+  private static volatile long sLastHeartbeat;
+    descriptor: J
+  private com.battstat.SettingsObserver();
+    descriptor: ()V
+
+  private static void applyAll();
+    descriptor: ()V
+
+  public static void install(android.content.Context);
+    descriptor: (Landroid/content/Context;)V
+
+  static {};
+    descriptor: ()V
+}
+Compiled from "SettingsPage.java"
+public final class com.battstat.SettingsPage {
+  private static final java.lang.String[] FONTS;
+    descriptor: [Ljava/lang/String;
+  private static final java.lang.String[] FONT_LABELS;
+    descriptor: [Ljava/lang/String;
+  public static final java.lang.String PAGE_KEY_PUBLIC;
+    descriptor: Ljava/lang/String;
+  public static final java.lang.String PAGE_ID_PUBLIC;
+    descriptor: Ljava/lang/String;
+  private static final java.lang.String PAGE_KEY;
+    descriptor: Ljava/lang/String;
+  private static final java.lang.String[] TEXT_STYLE_LABELS;
+    descriptor: [Ljava/lang/String;
+  private static final java.lang.String[] TEXT_STYLE_VALUES;
+    descriptor: [Ljava/lang/String;
+  private static final java.lang.String[] GRAVITY_LABELS;
+    descriptor: [Ljava/lang/String;
+  private static final java.lang.String[] GRAVITY_VALUES;
+    descriptor: [Ljava/lang/String;
+  private static final java.lang.String[] PERIOD_LABELS;
+    descriptor: [Ljava/lang/String;
+  private static final java.lang.String[] PERIOD_VALUES;
+    descriptor: [Ljava/lang/String;
+  private static final java.lang.String[] PERIOD_POS_LABELS;
+    descriptor: [Ljava/lang/String;
+  private static final java.lang.String[] PERIOD_POS_VALUES;
+    descriptor: [Ljava/lang/String;
+  private com.battstat.SettingsPage();
+    descriptor: ()V
+
+  private static android.content.Context contextOf(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Landroid/content/Context;
+
+  public static java.lang.Object screenOf(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Ljava/lang/Object;
+
+  private static java.lang.String requestedPage(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Ljava/lang/String;
+
+  private static void clearScreen(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)V
+
+  private static java.lang.Object callNoArg(java.lang.Object, java.lang.String);
+    descriptor: (Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+  public static void install(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)V
+
+  private static void addClockStyle(android.content.Context, android.content.ContentResolver, java.lang.Object, com.battstat.ClockLocation, boolean);
+    descriptor: (Landroid/content/Context;Landroid/content/ContentResolver;Ljava/lang/Object;Lcom/battstat/ClockLocation;Z)V
+
+  private static void addFontList(android.content.Context, android.content.ContentResolver, java.lang.Object, java.lang.String, java.lang.String);
+    descriptor: (Landroid/content/Context;Landroid/content/ContentResolver;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;)V
+
+  private static void addSwitch(android.content.Context, android.content.ContentResolver, java.lang.Object, java.lang.String, java.lang.String, boolean);
+    descriptor: (Landroid/content/Context;Landroid/content/ContentResolver;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;Z)V
+
+  static {};
+    descriptor: ()V
+}
+Compiled from "SettingsUi.java"
+class com.battstat.SettingsUi$1 implements java.lang.reflect.InvocationHandler {
+  final android.content.Context val$fctx;
+    descriptor: Landroid/content/Context;
+  final java.lang.Object val$pref;
+    descriptor: Ljava/lang/Object;
+  final java.lang.String val$k;
+    descriptor: Ljava/lang/String;
+  com.battstat.SettingsUi$1();
+    descriptor: (Landroid/content/Context;Ljava/lang/Object;Ljava/lang/String;)V
+
+  public java.lang.Object invoke(java.lang.Object, java.lang.reflect.Method, java.lang.Object[]);
+    descriptor: (Ljava/lang/Object;Ljava/lang/reflect/Method;[Ljava/lang/Object;)Ljava/lang/Object;
+}
+Compiled from "SettingsUi.java"
+class com.battstat.SettingsUi$2 implements android.content.DialogInterface$OnClickListener {
+  final int[] val$colors;
+    descriptor: [I
+  final android.content.Context val$ctx;
+    descriptor: Landroid/content/Context;
+  final java.lang.String val$key;
+    descriptor: Ljava/lang/String;
+  final java.lang.Object val$pref;
+    descriptor: Ljava/lang/Object;
+  com.battstat.SettingsUi$2();
+    descriptor: ([ILandroid/content/Context;Ljava/lang/String;Ljava/lang/Object;)V
+
+  public void onClick(android.content.DialogInterface, int);
+    descriptor: (Landroid/content/DialogInterface;I)V
+}
+Compiled from "SettingsUi.java"
+class com.battstat.SettingsUi$3 implements java.lang.reflect.InvocationHandler {
+  final android.content.Context val$fctx;
+    descriptor: Landroid/content/Context;
+  final java.lang.String val$dialogTitle;
+    descriptor: Ljava/lang/String;
+  final java.lang.String val$dialogBody;
+    descriptor: Ljava/lang/String;
+  com.battstat.SettingsUi$3();
+    descriptor: (Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+
+  public java.lang.Object invoke(java.lang.Object, java.lang.reflect.Method, java.lang.Object[]);
+    descriptor: (Ljava/lang/Object;Ljava/lang/reflect/Method;[Ljava/lang/Object;)Ljava/lang/Object;
+}
+Compiled from "SettingsUi.java"
+class com.battstat.SettingsUi$4 implements java.lang.reflect.InvocationHandler {
+  final android.content.Context val$fctx;
+    descriptor: Landroid/content/Context;
+  final java.lang.String val$pageId;
+    descriptor: Ljava/lang/String;
+  com.battstat.SettingsUi$4();
+    descriptor: (Landroid/content/Context;Ljava/lang/String;)V
+
+  public java.lang.Object invoke(java.lang.Object, java.lang.reflect.Method, java.lang.Object[]);
+    descriptor: (Ljava/lang/Object;Ljava/lang/reflect/Method;[Ljava/lang/Object;)Ljava/lang/Object;
+}
+Compiled from "SettingsUi.java"
+class com.battstat.SettingsUi$5 implements java.lang.reflect.InvocationHandler {
+  final android.content.Context val$ctx;
+    descriptor: Landroid/content/Context;
+  final java.lang.String val$key;
+    descriptor: Ljava/lang/String;
+  final int val$step;
+    descriptor: I
+  final java.lang.String val$seekTitle;
+    descriptor: Ljava/lang/String;
+  final java.lang.Object val$self;
+    descriptor: Ljava/lang/Object;
+  com.battstat.SettingsUi$5();
+    descriptor: (Landroid/content/Context;Ljava/lang/String;ILjava/lang/String;Ljava/lang/Object;)V
+
+  public java.lang.Object invoke(java.lang.Object, java.lang.reflect.Method, java.lang.Object[]);
+    descriptor: (Ljava/lang/Object;Ljava/lang/reflect/Method;[Ljava/lang/Object;)Ljava/lang/Object;
+}
+Compiled from "SettingsUi.java"
+class com.battstat.SettingsUi$6 implements java.lang.reflect.InvocationHandler {
+  final android.content.Context val$ctx;
+    descriptor: Landroid/content/Context;
+  final java.lang.String val$key;
+    descriptor: Ljava/lang/String;
+  com.battstat.SettingsUi$6();
+    descriptor: (Landroid/content/Context;Ljava/lang/String;)V
+
+  public java.lang.Object invoke(java.lang.Object, java.lang.reflect.Method, java.lang.Object[]);
+    descriptor: (Ljava/lang/Object;Ljava/lang/reflect/Method;[Ljava/lang/Object;)Ljava/lang/Object;
+}
+Compiled from "SettingsUi.java"
+public final class com.battstat.SettingsUi {
+  private static final java.lang.String[] PREF_PKG;
+    descriptor: [Ljava/lang/String;
+  private static java.lang.String sPkg;
+    descriptor: Ljava/lang/String;
+  private com.battstat.SettingsUi();
+    descriptor: ()V
+
+  private static java.lang.String pkg(android.content.Context);
+    descriptor: (Landroid/content/Context;)Ljava/lang/String;
+
+  private static java.lang.Class<?> load(android.content.Context, java.lang.String);
+    descriptor: (Landroid/content/Context;Ljava/lang/String;)Ljava/lang/Class;
+
+  public static java.lang.Object newCategory(android.content.Context, java.lang.String);
+    descriptor: (Landroid/content/Context;Ljava/lang/String;)Ljava/lang/Object;
+
+  public static java.lang.Object newPreference(android.content.Context, java.lang.String, java.lang.String);
+    descriptor: (Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;
+
+  public static java.lang.Object newCheckBox(android.content.Context, java.lang.String, java.lang.String, boolean);
+    descriptor: (Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/Object;
+
+  public static java.lang.Object newList(android.content.Context, java.lang.String, java.lang.String, java.lang.String[], java.lang.String[], java.lang.String);
+    descriptor: (Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;
+
+  public static java.lang.Object newSeek(android.content.Context, java.lang.String, java.lang.String, int, int);
+    descriptor: (Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;II)Ljava/lang/Object;
+
+  public static java.lang.Object newSeek(android.content.Context, java.lang.String, java.lang.String, int, int, int, int, java.lang.String);
+    descriptor: (Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;IIIILjava/lang/String;)Ljava/lang/Object;
+
+  static void updateSeekTitle(java.lang.Object, java.lang.String, int);
+    descriptor: (Ljava/lang/Object;Ljava/lang/String;I)V
+
+  public static java.lang.Object newEdit(android.content.Context, java.lang.String, java.lang.String, java.lang.String);
+    descriptor: (Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;
+
+  public static java.lang.Object newSeekUnit(android.content.Context, java.lang.String, java.lang.String, int, int, java.lang.String);
+    descriptor: (Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;IILjava/lang/String;)Ljava/lang/Object;
+
+  public static java.lang.Object newSeekRange(android.content.Context, java.lang.String, java.lang.String, int, int, int, int, java.lang.String);
+    descriptor: (Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;IIIILjava/lang/String;)Ljava/lang/Object;
+
+  public static java.lang.Object newColorPicker(android.content.Context, java.lang.String, java.lang.String, int);
+    descriptor: (Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;I)Ljava/lang/Object;
+
+  private static java.lang.Object newMiuixBuilder(android.content.Context);
+    descriptor: (Landroid/content/Context;)Ljava/lang/Object;
+
+  private static java.lang.Object bcall(java.lang.Object, java.lang.String, java.lang.Class<?>[], java.lang.Object[]);
+    descriptor: (Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;
+
+  public static void showMessageDialog(android.content.Context, java.lang.String, java.lang.String);
+    descriptor: (Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+
+  static void updateColorSummary(java.lang.Object, int);
+    descriptor: (Ljava/lang/Object;I)V
+
+  private static void showColorDialog(android.content.Context, java.lang.Object, java.lang.String);
+    descriptor: (Landroid/content/Context;Ljava/lang/Object;Ljava/lang/String;)V
+
+  public static java.lang.Object newDialogLink(android.content.Context, java.lang.String, java.lang.String, java.lang.String, java.lang.String);
+    descriptor: (Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;
+
+  public static java.lang.Object newNavLink(android.content.Context, java.lang.String, java.lang.String, java.lang.String);
+    descriptor: (Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;
+
+  private static void openAppPage(android.content.Context, java.lang.String);
+    descriptor: (Landroid/content/Context;Ljava/lang/String;)V
+
+  private static java.lang.Object build(android.content.Context, java.lang.String, java.lang.String);
+    descriptor: (Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;
+
+  public static void bindWriteBack(android.content.Context, java.lang.Object, java.lang.String);
+    descriptor: (Landroid/content/Context;Ljava/lang/Object;Ljava/lang/String;)V
+
+  public static void bindWriteBack(android.content.Context, java.lang.Object, java.lang.String, java.lang.String);
+    descriptor: (Landroid/content/Context;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;)V
+
+  public static void bindWriteBack(android.content.Context, java.lang.Object, java.lang.String, java.lang.String, int);
+    descriptor: (Landroid/content/Context;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;I)V
+
+  public static boolean add(android.content.Context, java.lang.Object, java.lang.Object);
+    descriptor: (Landroid/content/Context;Ljava/lang/Object;Ljava/lang/Object;)Z
+
+  public static void bindCheckBox(android.content.Context, java.lang.Object, java.lang.String);
+    descriptor: (Landroid/content/Context;Ljava/lang/Object;Ljava/lang/String;)V
+
+  private static boolean set(java.lang.Object, java.lang.String, java.lang.Class<?>, java.lang.Object);
+    descriptor: (Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)Z
+
+  static {};
+    descriptor: ()V
+}
+Compiled from "StackedMobileDrawable.java"
+interface com.battstat.StackedMobileDrawable$ColorProvider {
+  public abstract int getColor();
+    descriptor: ()I
+}
+Compiled from "StackedMobileDrawable.java"
+final class com.battstat.StackedMobileDrawable extends android.graphics.drawable.Drawable {
+  private static final float COLUMN_LEFT;
+    descriptor: F
+  private static final float COLUMN_GAP;
+    descriptor: F
+  private static final float COLUMN_WIDTH;
+    descriptor: F
+  private static final float UNLIT_ALPHA;
+    descriptor: F
+  private static final float[] TOP_ROW_TOPS;
+    descriptor: [F
+  private static final float TOP_ROW_BOTTOM;
+    descriptor: F
+  private static final float LOWER_ROW_TOP;
+    descriptor: F
+  private static final float LOWER_ROW_BOTTOM;
+    descriptor: F
+  private static final float CORNER_RATIO;
+    descriptor: F
+  private static final int BARS;
+    descriptor: I
+  private static final float[] LOWER_ROW_TOPS;
+    descriptor: [F
+  private final android.graphics.Paint paint;
+    descriptor: Landroid/graphics/Paint;
+  private final com.battstat.StackedMobileDrawable$ColorProvider colorProvider;
+    descriptor: Lcom/battstat/StackedMobileDrawable$ColorProvider;
+  private final int upperLevel;
+    descriptor: I
+  private final int lowerLevel;
+    descriptor: I
+  private int alpha;
+    descriptor: I
+  private android.graphics.ColorFilter colorFilter;
+    descriptor: Landroid/graphics/ColorFilter;
+  com.battstat.StackedMobileDrawable(int, int, com.battstat.StackedMobileDrawable$ColorProvider);
+    descriptor: (IILcom/battstat/StackedMobileDrawable$ColorProvider;)V
+
+  public void draw(android.graphics.Canvas);
+    descriptor: (Landroid/graphics/Canvas;)V
+
+  private void drawSignalRow(android.graphics.Canvas, int, float[], float, float, int);
+    descriptor: (Landroid/graphics/Canvas;I[FFFI)V
+
+  public void setAlpha(int);
+    descriptor: (I)V
+
+  public int getAlpha();
+    descriptor: ()I
+
+  public void setColorFilter(android.graphics.ColorFilter);
+    descriptor: (Landroid/graphics/ColorFilter;)V
+
+  public int getOpacity();
+    descriptor: ()I
+
+  public boolean isStateful();
+    descriptor: ()Z
+
+  static {};
+    descriptor: ()V
+}
+Compiled from "StackedSignal.java"
+class com.battstat.StackedSignal$1 extends de.robv.android.xposed.XC_MethodHook {
+  com.battstat.StackedSignal$1();
+    descriptor: ()V
+
+  protected void afterHookedMethod(de.robv.android.xposed.XC_MethodHook$MethodHookParam);
+    descriptor: (Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)V
+}
+Compiled from "StackedSignal.java"
+class com.battstat.StackedSignal$10 implements com.battstat.StackedMobileDrawable$ColorProvider {
+  final android.widget.ImageView val$src;
+    descriptor: Landroid/widget/ImageView;
+  com.battstat.StackedSignal$10();
+    descriptor: (Landroid/widget/ImageView;)V
+
+  public int getColor();
+    descriptor: ()I
+}
+Compiled from "StackedSignal.java"
+class com.battstat.StackedSignal$11 implements java.lang.Runnable {
+  final android.view.View val$alignBox;
+    descriptor: Landroid/view/View;
+  final android.widget.ImageView val$alignSig;
+    descriptor: Landroid/widget/ImageView;
+  com.battstat.StackedSignal$11();
+    descriptor: (Landroid/view/View;Landroid/widget/ImageView;)V
+
+  public void run();
+    descriptor: ()V
+}
+Compiled from "StackedSignal.java"
+class com.battstat.StackedSignal$12 implements java.lang.Runnable {
+  final android.view.View val$root;
+    descriptor: Landroid/view/View;
+  com.battstat.StackedSignal$12();
+    descriptor: (Landroid/view/View;)V
+
+  public void run();
+    descriptor: ()V
+}
+Compiled from "StackedSignal.java"
+class com.battstat.StackedSignal$2 extends de.robv.android.xposed.XC_MethodHook {
+  com.battstat.StackedSignal$2();
+    descriptor: ()V
+
+  protected void afterHookedMethod(de.robv.android.xposed.XC_MethodHook$MethodHookParam);
+    descriptor: (Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)V
+}
+Compiled from "StackedSignal.java"
+class com.battstat.StackedSignal$3 extends de.robv.android.xposed.XC_MethodHook {
+  com.battstat.StackedSignal$3();
+    descriptor: ()V
+
+  protected void beforeHookedMethod(de.robv.android.xposed.XC_MethodHook$MethodHookParam);
+    descriptor: (Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)V
+}
+Compiled from "StackedSignal.java"
+class com.battstat.StackedSignal$4 extends de.robv.android.xposed.XC_MethodHook {
+  com.battstat.StackedSignal$4();
+    descriptor: ()V
+
+  protected void afterHookedMethod(de.robv.android.xposed.XC_MethodHook$MethodHookParam);
+    descriptor: (Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)V
+}
+Compiled from "StackedSignal.java"
+class com.battstat.StackedSignal$5 extends de.robv.android.xposed.XC_MethodHook {
+  com.battstat.StackedSignal$5();
+    descriptor: ()V
+
+  protected void afterHookedMethod(de.robv.android.xposed.XC_MethodHook$MethodHookParam);
+    descriptor: (Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)V
+}
+Compiled from "StackedSignal.java"
+class com.battstat.StackedSignal$6 extends de.robv.android.xposed.XC_MethodHook {
+  com.battstat.StackedSignal$6();
+    descriptor: ()V
+
+  protected void afterHookedMethod(de.robv.android.xposed.XC_MethodHook$MethodHookParam);
+    descriptor: (Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)V
+}
+Compiled from "StackedSignal.java"
+class com.battstat.StackedSignal$7 extends de.robv.android.xposed.XC_MethodHook {
+  com.battstat.StackedSignal$7();
+    descriptor: ()V
+
+  protected void afterHookedMethod(de.robv.android.xposed.XC_MethodHook$MethodHookParam);
+    descriptor: (Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)V
+}
+Compiled from "StackedSignal.java"
+class com.battstat.StackedSignal$8 implements java.lang.Runnable {
+  com.battstat.StackedSignal$8();
+    descriptor: ()V
+
+  public void run();
+    descriptor: ()V
+}
+Compiled from "StackedSignal.java"
+class com.battstat.StackedSignal$9 implements java.lang.Runnable {
+  final android.view.View val$root;
+    descriptor: Landroid/view/View;
+  com.battstat.StackedSignal$9();
+    descriptor: (Landroid/view/View;)V
+
+  public void run();
+    descriptor: ()V
+}
+Compiled from "StackedSignal.java"
+final class com.battstat.StackedSignal$StackedView {
+  final android.widget.ImageView signal;
+    descriptor: Landroid/widget/ImageView;
+  final android.widget.FrameLayout container;
+    descriptor: Landroid/widget/FrameLayout;
+  final android.widget.ImageView dualSignal;
+    descriptor: Landroid/widget/ImageView;
+  com.battstat.StackedSignal$StackedView(android.widget.ImageView, android.widget.FrameLayout, android.widget.ImageView);
+    descriptor: (Landroid/widget/ImageView;Landroid/widget/FrameLayout;Landroid/widget/ImageView;)V
+}
+Compiled from "StackedSignal.java"
+final class com.battstat.StackedSignal$SubState {
+  int slot;
+    descriptor: I
+  int level;
+    descriptor: I
+  boolean airplane;
+    descriptor: Z
+  private com.battstat.StackedSignal$SubState();
+    descriptor: ()V
+}
+Compiled from "StackedSignal.java"
+public final class com.battstat.StackedSignal {
+  private static final java.lang.String[] BINDER_CLASSES;
+    descriptor: [Ljava/lang/String;
+  private static final java.lang.String[] MODERN_VIEW_CLASSES;
+    descriptor: [Ljava/lang/String;
+  private static final java.lang.String CLS_NETWORK_CONTROLLER;
+    descriptor: Ljava/lang/String;
+  private static final java.lang.String CLS_MOBILE_CONTROLLER;
+    descriptor: Ljava/lang/String;
+  private static final java.lang.Object LOCK;
+    descriptor: Ljava/lang/Object;
+  private static volatile java.lang.ClassLoader S_LOADER;
+    descriptor: Ljava/lang/ClassLoader;
+  private static final java.util.Map<java.lang.Integer, com.battstat.StackedSignal$SubState> SUBSCRIPTIONS;
+    descriptor: Ljava/util/Map;
+  private static final java.util.Map<android.view.View, java.lang.Integer> ROOT_SUBSCRIPTIONS;
+    descriptor: Ljava/util/Map;
+  private static final java.util.Map<android.view.View, com.battstat.StackedSignal$StackedView> STACKED_VIEWS;
+    descriptor: Ljava/util/Map;
+  private static final java.util.Set<android.widget.ImageView> SIGNAL_VIEWS;
+    descriptor: Ljava/util/Set;
+  private static final java.util.Map<android.view.View, android.widget.ImageView> ROOT_SIGNALS;
+    descriptor: Ljava/util/Map;
+  private static final java.util.Set<android.view.ViewGroup> PARENTS;
+    descriptor: Ljava/util/Set;
+  private static volatile boolean sInstalled;
+    descriptor: Z
+  private static volatile boolean sLoggedFirst;
+    descriptor: Z
+  private static volatile boolean sLastOn;
+    descriptor: Z
+  private static volatile java.lang.String sLastSlotSig;
+    descriptor: Ljava/lang/String;
+  private static volatile int sOffStreak;
+    descriptor: I
+  private static final java.util.Map<java.lang.String, java.lang.ref.WeakReference<android.view.View>> PRIMARY_ROOT;
+    descriptor: Ljava/util/Map;
+  private static final java.lang.String STACKED_TAG;
+    descriptor: Ljava/lang/String;
+  private static volatile android.os.Handler sMainHandler;
+    descriptor: Landroid/os/Handler;
+  private static final java.util.concurrent.atomic.AtomicBoolean sPendingRefresh;
+    descriptor: Ljava/util/concurrent/atomic/AtomicBoolean;
+  private static java.lang.String windowKeyOf(android.view.View, int);
+    descriptor: (Landroid/view/View;I)Ljava/lang/String;
+
+  private com.battstat.StackedSignal();
+    descriptor: ()V
+
+  public static void install(java.lang.ClassLoader);
+    descriptor: (Ljava/lang/ClassLoader;)V
+
+  private static int step(java.lang.String, int);
+    descriptor: (Ljava/lang/String;I)I
+
+  private static int installBinderHooks(java.lang.ClassLoader);
+    descriptor: (Ljava/lang/ClassLoader;)I
+
+  private static int installModernViewHooks(java.lang.ClassLoader);
+    descriptor: (Ljava/lang/ClassLoader;)I
+
+  private static int installControllerHooks(java.lang.ClassLoader);
+    descriptor: (Ljava/lang/ClassLoader;)I
+
+  private static int installFollowHooks();
+    descriptor: ()I
+
+  private static void readSubscriptionList(java.util.List<?>);
+    descriptor: (Ljava/util/List;)V
+
+  private static void readControllerState(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)V
+
+  private static void updateSubscription(int, int, int, boolean);
+    descriptor: (IIIZ)V
+
+  private static int activeCount();
+    descriptor: ()I
+
+  private static int upperLevel(android.view.View);
+    descriptor: (Landroid/view/View;)I
+
+  private static int lowerLevel(android.view.View);
+    descriptor: (Landroid/view/View;)I
+
+  private static boolean shouldSuppress(android.view.View);
+    descriptor: (Landroid/view/View;)Z
+
+  private static void rememberRoot(android.view.View);
+    descriptor: (Landroid/view/View;)V
+
+  private static int readSubId(android.view.View);
+    descriptor: (Landroid/view/View;)I
+
+  public static void refreshNow();
+    descriptor: ()V
+
+  private static void refresh();
+    descriptor: ()V
+
+  private static void refreshInternal();
+    descriptor: ()V
+
+  private static java.util.Map<java.lang.Integer, java.lang.Integer> effectiveSlots();
+    descriptor: ()Ljava/util/Map;
+
+  private static void logSlotsOnce(java.util.Map<java.lang.Integer, java.lang.Integer>);
+    descriptor: (Ljava/util/Map;)V
+
+  private static void renderInPlace(android.view.View);
+    descriptor: (Landroid/view/View;)V
+
+  private static void applyStacked(android.view.View, int, float);
+    descriptor: (Landroid/view/View;IF)V
+
+  private static com.battstat.StackedSignal$StackedView ensureStackedView(android.view.View, android.widget.ImageView, android.view.ViewGroup);
+    descriptor: (Landroid/view/View;Landroid/widget/ImageView;Landroid/view/ViewGroup;)Lcom/battstat/StackedSignal$StackedView;
+
+  private static void removeContainerQuietly(com.battstat.StackedSignal$StackedView);
+    descriptor: (Lcom/battstat/StackedSignal$StackedView;)V
+
+  private static void restoreOne(android.view.View);
+    descriptor: (Landroid/view/View;)V
+
+  private static void hideOne(android.view.View);
+    descriptor: (Landroid/view/View;)V
+
+  private static void restoreAll();
+    descriptor: ()V
+
+  private static void sweepOrphanContainers();
+    descriptor: ()V
+
+  private static int resolveSignalColor(android.widget.ImageView);
+    descriptor: (Landroid/widget/ImageView;)I
+
+  private static java.lang.Integer resolveColorFilterColor(android.graphics.ColorFilter);
+    descriptor: (Landroid/graphics/ColorFilter;)Ljava/lang/Integer;
+
+  private static java.lang.Integer resolveDrawableTintColor(android.graphics.drawable.Drawable);
+    descriptor: (Landroid/graphics/drawable/Drawable;)Ljava/lang/Integer;
+
+  private static android.view.View findViewByIdByName(android.view.View, java.lang.String);
+    descriptor: (Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
+
+  private static android.widget.ImageView findFirstImage(android.view.View, int);
+    descriptor: (Landroid/view/View;I)Landroid/widget/ImageView;
+
+  private static android.view.ViewGroup nearestFrameLayout(android.view.View);
+    descriptor: (Landroid/view/View;)Landroid/view/ViewGroup;
+
+  private static android.view.View findRootOf(android.widget.ImageView);
+    descriptor: (Landroid/widget/ImageView;)Landroid/view/View;
+
+  private static void requestParentLayout(android.view.View);
+    descriptor: (Landroid/view/View;)V
+
+  private static void postRender(android.view.View);
+    descriptor: (Landroid/view/View;)V
+
+  private static java.lang.Class<?> findClass(java.lang.String, java.lang.ClassLoader);
+    descriptor: (Ljava/lang/String;Ljava/lang/ClassLoader;)Ljava/lang/Class;
+
+  private static java.lang.Object getField(java.lang.Object, java.lang.String);
+    descriptor: (Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+  private static int invokeInt(java.lang.Object, java.lang.String);
+    descriptor: (Ljava/lang/Object;Ljava/lang/String;)I
+
+  private static void logOnce(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+
+  static {};
+    descriptor: ()V
+}
+Compiled from "UiLog.java"
+public final class com.battstat.UiLog {
+  private static final java.lang.String TAG;
+    descriptor: Ljava/lang/String;
+  private static final long MAX_BYTES;
+    descriptor: J
+  private static final java.text.SimpleDateFormat TS;
+    descriptor: Ljava/text/SimpleDateFormat;
+  private static volatile java.io.File sFile;
+    descriptor: Ljava/io/File;
+  private static volatile boolean sDead;
+    descriptor: Z
+  private com.battstat.UiLog();
+    descriptor: ()V
+
+  public static void init(android.content.Context);
+    descriptor: (Landroid/content/Context;)V
+
+  public static java.io.File logFile();
+    descriptor: ()Ljava/io/File;
+
+  public static java.lang.String logPath();
+    descriptor: ()Ljava/lang/String;
+
+  private static void write(java.lang.String, java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+
+  public static void i(java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;)V
+
+  public static void w(java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;)V
+
+  public static void e(java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;)V
+
+  public static void d(java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;)V
+
+  public static void e(java.lang.String, java.lang.String, java.lang.Throwable);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+
+  static {};
+    descriptor: ()V
+}
