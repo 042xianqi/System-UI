@@ -891,6 +891,7 @@ public final class StackedSignal {
         // 直接用 st.slot 判「谁是主卡」会导致每张卡都画一份堆叠图。
         Map<Integer, Integer> slots = effectiveSlots();
         logSlotsOnce(slots);
+        logDataCardOnce();
 
         // 每个「窗口 + subId」只留一个主 root。
         //
@@ -1019,6 +1020,24 @@ public final class StackedSignal {
      * 订阅表是 LinkedHashMap，顺序即 setCurrentSubscriptionsLocked 传入的
      * List 顺序，对双卡而言稳定。
      */
+    /**
+     * 取「默认数据卡（上网卡）」的 subId，取不到返回 -1。
+     *
+     * 系统自带实现（jn.dualsignal.DualRowSignal.refresh）就是这么做的：
+     * 用 SubscriptionManager.getDefaultDataSubscriptionId() 决定谁是 host，
+     * 因为网络类型徽标（4G/5G）是跟着「保持可见的那张卡的 View」走的。
+     * 我们之前按订阅表顺序编号，结果上网卡在卡二时被当成 slot 1 隐藏，
+     * 状态栏显示的是卡一的 4G —— 用户看到「上网卡是卡二却显示 4G」。
+     */
+    private static int dataSubId() {
+        try {
+            Class<?> sm = Class.forName("android.telephony.SubscriptionManager");
+            Object v = sm.getMethod("getDefaultDataSubscriptionId").invoke(null);
+            if (v instanceof Integer) return (Integer) v;
+        } catch (Throwable ignored) { }
+        return -1;
+    }
+
     private static Map<Integer, Integer> effectiveSlots() {
         Map<Integer, Integer> out = new LinkedHashMap<Integer, Integer>();
         synchronized (LOCK) {
@@ -1030,19 +1049,50 @@ public final class StackedSignal {
                 if (!seen.add(s)) { dup = true; break; }
             }
             if (dup) {
+                // 数据卡（上网卡）优先拿 slot 0：它的 View 保持可见，
+                // 状态栏的网络类型徽标才会显示数据卡的（如 5G）。
+                int data = dataSubId();
                 int i = 0;
+                if (data >= 0 && SUBSCRIPTIONS.containsKey(data)) {
+                    out.put(data, i++);
+                }
                 for (Integer subId : SUBSCRIPTIONS.keySet()) {
+                    if (out.containsKey(subId)) continue;
                     out.put(subId, i++);
                 }
             } else {
-                for (Map.Entry<Integer, SubState> e : SUBSCRIPTIONS.entrySet()) {
-                    out.put(e.getKey(), Math.max(0, e.getValue().slot));
+                // 真实 slot 不冲突时也要把数据卡放在 slot 0：
+                // 它的 View 保持可见，状态栏网络类型徽标才会是数据卡的（如 5G）。
+                int data = dataSubId();
+                if (data >= 0 && SUBSCRIPTIONS.containsKey(data)
+                        && Math.max(0, SUBSCRIPTIONS.get(data).slot) != 0) {
+                    int n = 0;
+                    if (SUBSCRIPTIONS.containsKey(data)) out.put(data, n++);
+                    for (Map.Entry<Integer, SubState> e : SUBSCRIPTIONS.entrySet()) {
+                        if (out.containsKey(e.getKey())) continue;
+                        out.put(e.getKey(), n++);
+                    }
+                } else {
+                    for (Map.Entry<Integer, SubState> e : SUBSCRIPTIONS.entrySet()) {
+                        out.put(e.getKey(), Math.max(0, e.getValue().slot));
+                    }
                 }
             }
         }
         return out;
     }
 
+
+    private static volatile String sLastDataSig = "";
+
+    /** 日志：当前默认数据卡是哪个 subId（便于确认哪个是上网卡） */
+    private static void logDataCardOnce() {
+        int data = dataSubId();
+        String sig = "data=" + data;
+        if (sig.equals(sLastDataSig)) return;
+        sLastDataSig = sig;
+        SelfCheck.log("StackedSignal: 默认数据卡 " + sig);
+    }
     /** slot 映射变化时打一行，便于从日志判断判据走的是真实值还是兜底编号 */
     private static void logSlotsOnce(Map<Integer, Integer> slots) {
         String sig = slots.toString();

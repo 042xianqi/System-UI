@@ -122,3 +122,20 @@ execute onDraw(canvas):
 - `/tmp/ssui/dec2/smali/com/android/systemui/statusbar/connectivity/NetworkControllerImpl.smali`（setCurrentSubscriptionsLocked 调 subscriptions）
 - `/tmp/ssui/dec3/smali/com/android/systemui/statusbar/pipeline/mobile/ui/view/ModernStatusBarMobileView.smali`（setVisibility / jnBindDualRowSignal）
 - `/tmp/ssui/dec3/smali/com/android/systemui/statusbar/pipeline/shared/ui/view/ModernStatusBarView.smali`（isIconVisible → suppressed）
+
+## 5. 2026-12-24 11:38 修复：网络类型徽标跟着数据卡
+
+**现象**：上网卡是卡二（subId=2），但状态栏徽标显示的是卡一的 `4G`。
+
+**根因**：`effectiveSlots()` 按订阅表顺序把 subId=1 编为 slot 0（保持可见的那张卡），
+而徽标是跟着「保持可见的 View」走的。系统自带 `DualRowSignal.refresh()` 用
+`SubscriptionManager.getDefaultDataSubscriptionId()` 决定谁是 host，我们没照做。
+
+**修复**（`module/src/com/battstat/StackedSignal.java`）：
+- 新增 `dataSubId()`：反射调 `SubscriptionManager.getDefaultDataSubscriptionId()`
+- `effectiveSlots()` 两条分支（dup / 非 dup）都让数据卡拿 slot 0，其余按原顺序
+- 新增日志 `StackedSignal: 默认数据卡 data=2` 便于核对
+
+**实测**（v2.5.6 / vc155，`slot 映射 {2=0, 1=1}`，`默认数据卡 data=2`）：
+- 开关开 → 状态栏 `5GA` 徽标 + 上下两排柱子（数据卡卡二的 5G）✅
+- 之前 v2.5.5 仍是 `{1=0, 2=1}` → 显示 `4G`（卡一）❌ —— 非 dup 分支漏改，已补
