@@ -173,6 +173,14 @@ public final class StackedSignal {
             Collections.synchronizedMap(
                     new java.util.HashMap<String, java.lang.ref.WeakReference<View>>());
 
+
+    /** 只对单卡信号 View 生效：setVisibility 会沿继承链挂上 FrameLayout，必须过滤，
+     *  否则每个 FrameLayout 都会进这个 hook。 */
+    private static boolean isMobileSignalView(Object o) {
+        if (o == null) return false;
+        String n = o.getClass().getName();
+        return n != null && n.contains("ModernStatusBarMobileView");
+    }
     /**
      * 计算某个 root 属于哪个「窗口 + subId」。
      *
@@ -369,6 +377,41 @@ public final class StackedSignal {
                             SelfCheck.log("StackedSignal: hooked setSubId(int)");
                         } catch (Throwable t) {
                             SelfCheck.log("hook setSubId failed: " + t);
+                        }
+                        continue;
+                    }
+
+                    // setVisibility(int)：系统每次想把第二张卡刷回 VISIBLE 时拦下来。
+                    //
+                    // 系统自带的 DualRowSignal 之所以不重叠，靠的是它直接覆写了
+                    // ModernStatusBarMobileView.setVisibility(int)，在 super 调用之前
+                    // 把要显示的第二张卡改成 INVISIBLE（filterVisibility）。
+                    // 我们没改 ROM，只能在 after hook 里把值压回去：系统先 setVisibility(0)
+                    // 再 bind；after 阶段若已判定该卡让位，就再设一次 INVISIBLE。
+                    if ("setVisibility".equals(mn) && ps.length == 1 && ps[0] == int.class) {
+                        try {
+                            XposedBridge.hookMethod(m, new XC_MethodHook() {
+                                @Override
+                                protected void afterHookedMethod(MethodHookParam param) {
+                                    try {
+                                        if (!(param.thisObject instanceof View)) return;
+                                        if (!isMobileSignalView(param.thisObject)) return;
+                                        Object a = param.args[0];
+                                        if (!(a instanceof Integer)) return;
+                                        if (((Integer) a) != View.VISIBLE) return;
+                                        View v = (View) param.thisObject;
+                                        if (!shouldSuppress(v)) return;
+                                        if (v.getVisibility() == View.INVISIBLE) return;
+                                        v.setVisibility(View.INVISIBLE);
+                                    } catch (Throwable t) {
+                                        logOnce("visHook: " + t);
+                                    }
+                                }
+                            });
+                            n++;
+                            SelfCheck.log("StackedSignal: hooked setVisibility(int)");
+                        } catch (Throwable t) {
+                            SelfCheck.log("hook setVisibility failed: " + t);
                         }
                         continue;
                     }
