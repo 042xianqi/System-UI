@@ -121,6 +121,10 @@ public final class StackedSignal {
     private static final Set<ImageView> SIGNAL_VIEWS =
             Collections.newSetFromMap(new WeakHashMap<ImageView, Boolean>());
 
+    /** 被我们藏起来的整张卡 View（root）。关开关时要恢复可见，所以记着。 */
+    private static final Set<View> HIDDEN_ROOTS =
+            Collections.newSetFromMap(new WeakHashMap<View, Boolean>());
+
     /**
      * 根 View → 该根下的原图标。
      *
@@ -1323,6 +1327,19 @@ public final class StackedSignal {
     private static void hideOne(View root) {
         StackedView sv = STACKED_VIEWS.remove(root);
         ImageView sig = null;
+
+        // 关键：让位的应该是「整张卡的 View（root）」而不是只藏 mobile_signal 图标。
+        //
+        // 实测重叠的是两个「5G」文字徽标：它不在 mobile_signal 里，而在 root 的其它子 View。
+        // 只把 mobile_signal 设 INVISIBLE，文字徽标照样显示 → 两张卡的 5G 叠在一起。
+        // 系统自带的 DualRowSignal 做的正是 root.setVisibility(INVISIBLE)
+        // （它的 filterVisibility 把系统想设给 root 的 VISIBLE 改成 INVISIBLE）。
+        try {
+            root.setVisibility(View.INVISIBLE);
+            HIDDEN_ROOTS.add(root);
+        } catch (Throwable ignored) { }
+
+        // 同时把原图标也置 INVISIBLE：ensureStackedView 的取值/对齐还引用它。
         if (sv != null && sv.signal != null) {
             sig = sv.signal;
         }
@@ -1373,6 +1390,15 @@ public final class StackedSignal {
             for (ImageView iv : new ArrayList<ImageView>(SIGNAL_VIEWS)) {
                 try { iv.setVisibility(View.VISIBLE); } catch (Throwable ignored) { }
             }
+        }
+
+        // 被 hideOne 藏起来的整张卡 View 也要恢复，否则关掉开关后
+        // 第二张卡的信号和 5G 徽标会一直不见。
+        synchronized (HIDDEN_ROOTS) {
+            for (View rv : new ArrayList<View>(HIDDEN_ROOTS)) {
+                try { rv.setVisibility(View.VISIBLE); } catch (Throwable ignored) { }
+            }
+            HIDDEN_ROOTS.clear();
         }
     }
 

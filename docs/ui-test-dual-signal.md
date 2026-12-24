@@ -81,3 +81,22 @@ screencap -p /data/local/tmp/bar.png
 - `/data/local/tmp/fix251*.apk`、`fix251b.apk`、`f252.apk`、`f253.apk`
 - `/data/local/tmp/Settings.apk`、`MiuiSystemUI.apk`（逆向用副本）
 - 工作区 `_out/tmpshot/`
+
+## 6. 2026-12-24 11:26 复测（v2.5.4 全卡隐藏）
+
+修复内容：`hideOne()` 现在对整张卡的 root View 设 INVISIBLE（不再只藏 mobile_signal），
+并新增 `HIDDEN_ROOTS` 在 `restoreAll()` 时恢复可见。
+
+| 项 | 结果 |
+|---|---|
+| 开关 ON（prefs=1） | 状态栏只剩一个 `4G` 徽标 + 上下两排柱子（堆叠正常，无重叠）✅ |
+| 开关 OFF（prefs=0） | 恢复系统默认：`5GA` 单徽标 + 单排柱 ✅ |
+| 日志 | `首次生效 level=4/4 cards=2`；容器 3 次后不再重建 ✅ |
+
+### 关键坑（本次）
+
+- 叠加的不是信号柱，而是**两个「5G」文字徽标**：它在 root 的其它子 View 里，
+  只把 `mobile_signal` 设 INVISIBLE 藏不住它。必须对 root 整张卡设 INVISIBLE。
+- 关掉开关后要恢复 root：新增 `HIDDEN_ROOTS` 集合在 `restoreAll()` 里统一设回 VISIBLE，
+  否则关开关后第二张卡的信号和 5G 徽标会一直不显示。
+- 小窗的虚拟屏 displayId 每次重建都会变（见过 5 和 6），脚本必须自动探测。
