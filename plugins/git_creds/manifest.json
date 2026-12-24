@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "api_version": "2.0.0",
+  "toolpkg_id": "com.my.git_creds",
+  "version": "1.0.0",
+  "author": ["local"],
+  "main": "main.js",
+  "display_name": {
+    "zh": "仓库凭据（本地）",
+    "en": "Git Credentials (local)"
+  },
+  "description": {
+    "zh": "本地保存的 GitHub 账号与仓库信息，供脚本和 AI 调用进行 git 推送。凭据只存在宿主插件数据目录，绝不进入任何工作区/仓库文件。",
+    "en": "Local GitHub account & repo info for scripts and AI to run git push. Credentials live only in the host plugin data dir and never enter workspace/repo files."
+  },
+  "subpackages": [
+    {
+      "id": "git_creds",
+      "entry": "packages/git_creds.js",
+      "enabled_by_default": true,
+      "display_name": {
+        "zh": "仓库凭据",
+        "en": "Git Creds"
+      },
+      "description": {
+        "zh": "查询仓库信息、执行 git push/status，凭据只读自本地插件数据目录",
+        "en": "Query repo info, run git push/status; credentials are read from local plugin data only"
+      }
+    }
+  ]
+}

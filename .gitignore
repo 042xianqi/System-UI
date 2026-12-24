@@ -1,0 +1,38 @@
+_out/
+归档/
+research/
+verify/
+_merge/
+*.apk
+*.jar
+*.zip
+*.so
+*.tar.gz
+__pycache__/
+*.pyc
+.operit/backup_*/
+
+# Operit 运行时（备份对象库）
+.operit/
+
+
+# 本地构建产物与存档（不进仓库）
+_build2/
+_build3/
+_out/
+_merge/
+chk163/
+research/
+产物/
+归档/
+plugins/
+keystore/
+verify/
+test/
+*.toolpkg
+
+# Flutter 构建缓存（不进仓库）
+app/.dart_tool/
+app/build/
+app/android/
+app/pubspec.lock
